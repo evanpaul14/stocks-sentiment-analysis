@@ -3,6 +3,9 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // impit loads a platform-specific native (.node) binary at runtime; let Node
+  // require it from node_modules instead of the bundler trying to inline it.
+  serverExternalPackages: ["impit"],
   experimental: {
     // The one stylesheet <link> Next emits is render-blocking, and on a
     // single VPS behind Caddy that extra round trip cost ~230ms of LCP for

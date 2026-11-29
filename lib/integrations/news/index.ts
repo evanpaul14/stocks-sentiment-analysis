@@ -1,11 +1,10 @@
 import { TtlCache } from "@/lib/cache/memory";
-import { fetchGoogleNews } from "./googleNews";
-import { fetchYahooNews } from "./yahooNews";
-import { fetchAlpacaNews } from "./alpacaNews";
+import { fetchGoogleMarketNews, fetchGoogleNews } from "./googleNews";
+import { fetchYahooMarketNews, fetchYahooNews } from "./yahooNews";
+import { fetchAlpacaMarketNews, fetchAlpacaNews } from "./alpacaNews";
 import type { NewsArticle } from "./types";
 
 export type { NewsArticle } from "./types";
-export { getMarketNewsDigest } from "./googleNews";
 
 const ARTICLES_CACHE_TTL_MS =
   Number(process.env.NEWS_ARTICLES_CACHE_TTL_SECONDS ?? 600) * 1000;
@@ -53,4 +52,49 @@ export async function getNewsArticles(
   });
   if (articles.length === 0) articlesCache.delete(key);
   return articles;
+}
+
+/** Tried in order for the market digest; each later source only tops up what's missing. */
+const MARKET_SOURCES: Array<{
+  name: string;
+  fetch: (limit: number) => Promise<NewsArticle[]>;
+}> = [
+  { name: "google", fetch: fetchGoogleMarketNews },
+  { name: "yahoo", fetch: fetchYahooMarketNews },
+  { name: "alpaca", fetch: fetchAlpacaMarketNews },
+];
+
+/**
+ * Market-wide headline digest for the daily market summary. Google News first;
+ * if it errors (e.g. 429) or comes back short, Yahoo and then Alpaca fill the
+ * remaining slots, de-duplicated by headline.
+ */
+export async function getMarketNewsDigest(limit = 8): Promise<NewsArticle[]> {
+  const seenTitles = new Set<string>();
+  const collected: NewsArticle[] = [];
+
+  for (const source of MARKET_SOURCES) {
+    const needed = limit - collected.length;
+    if (needed <= 0) break;
+    try {
+      // Over-fetch a little so duplicates of earlier headlines don't leave gaps.
+      const articles = await source.fetch(needed + 4);
+      let added = 0;
+      for (const article of articles) {
+        if (collected.length >= limit) break;
+        const key = article.title.trim().toLowerCase();
+        if (seenTitles.has(key)) continue;
+        seenTitles.add(key);
+        collected.push(article);
+        added++;
+      }
+      if (added < needed) {
+        console.warn(`[news] market digest: ${source.name} added ${added}/${needed} headlines`);
+      }
+    } catch (error) {
+      console.error(`[news] market digest: ${source.name} failed`, error);
+    }
+  }
+
+  return collected;
 }

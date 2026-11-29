@@ -19,6 +19,7 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.2",
     "gray-matter": "^4.0.3",
+    "impit": "^0.14.9",
     "lucide-react": "^1.33.0",
     "next": "^16.4.5",
     "next-mdx-remote": "^6.0.0",

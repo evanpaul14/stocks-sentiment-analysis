@@ -76,3 +76,23 @@ export async function fetchYahooNews(
       source: item.publisher || "Yahoo Finance",
     }));
 }
+
+/** Market-wide headlines (no ticker filter) as a fallback for the daily market digest. */
+export async function fetchYahooMarketNews(limit: number): Promise<NewsArticle[]> {
+  const result = await yahooFinance.search("stock market", {
+    newsCount: Math.max(limit * 2, 20),
+    quotesCount: 0,
+  });
+  return (result.news ?? [])
+    .filter((item) => item.title && item.link && !QUOTE_PAGE_TITLE.test(item.title))
+    .slice(0, limit)
+    .map((item) => ({
+      title: item.title,
+      description: "",
+      link: item.link,
+      publishedAt: item.providerPublishTime
+        ? new Date(item.providerPublishTime).toUTCString()
+        : null,
+      source: item.publisher || "Yahoo Finance",
+    }));
+}

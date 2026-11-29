@@ -29,12 +29,29 @@ const SHARE_CLASS_SYMBOLS: Record<string, string> = {
 
 /** Last-resort fallback: tightly on-topic, with summaries, but little publisher variety. */
 export async function fetchAlpacaNews(symbol: string, limit: number): Promise<NewsArticle[]> {
+  if (!isTickerLike(symbol)) return [];
+  const upper = symbol.toUpperCase();
+  return requestAlpacaNews(limit, SHARE_CLASS_SYMBOLS[upper] ?? upper);
+}
+
+/**
+ * Market-moving news for the digest's last-resort fallback: the mega-caps that
+ * drive the indexes. Alpaca has no usable market-wide feed — its unfiltered
+ * stream is small-cap press releases, and index-ETF tags are loose substring
+ * matches (QQQ returns "Questcorp Mining", DIA returns "DiaSorin").
+ */
+const MEGA_CAP_SYMBOLS = "AAPL,MSFT,NVDA,AMZN,GOOG,GOOGL,META,TSLA";
+
+export async function fetchAlpacaMarketNews(limit: number): Promise<NewsArticle[]> {
+  return requestAlpacaNews(limit, MEGA_CAP_SYMBOLS);
+}
+
+async function requestAlpacaNews(limit: number, symbols: string): Promise<NewsArticle[]> {
   const creds = credentials();
-  if (!creds || !isTickerLike(symbol)) return [];
+  if (!creds) return [];
 
   const url = new URL("https://data.alpaca.markets/v1beta1/news");
-  const upper = symbol.toUpperCase();
-  url.searchParams.set("symbols", SHARE_CLASS_SYMBOLS[upper] ?? upper);
+  url.searchParams.set("symbols", symbols);
   url.searchParams.set("limit", String(limit));
   url.searchParams.set("sort", "desc");
 

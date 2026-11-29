@@ -1,4 +1,5 @@
 import Parser from "rss-parser";
+import { browserFetchText } from "../http/browserFetch";
 import { stripHtml, type NewsArticle } from "./types";
 
 interface GoogleNewsItem {
@@ -25,7 +26,8 @@ async function fetchGoogleItems(query: string): Promise<GoogleNewsItem[]> {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(
     query
   )}&hl=en-US&gl=US&ceid=US:en`;
-  const feed = await parser.parseURL(url);
+  const xml = await browserFetchText(url);
+  const feed = await parser.parseString(xml);
   return feed.items ?? [];
 }
 
@@ -55,9 +57,12 @@ const MARKET_DIGEST_QUERIES = [
   "us stocks closing bell",
 ];
 
-/** Market-wide headline digest for the daily market summary. */
-export async function getMarketNewsDigest(
-  limit = 8
+/**
+ * Market-wide headlines from Google News for the daily market summary. Errors
+ * per query are logged and skipped; callers top up from other sources.
+ */
+export async function fetchGoogleMarketNews(
+  limit: number
 ): Promise<NewsArticle[]> {
   const seenTitles = new Set<string>();
   const collected: NewsArticle[] = [];
@@ -76,7 +81,7 @@ export async function getMarketNewsDigest(
         collected.push(article);
       }
     } catch (error) {
-      console.error(`[googleNews] getMarketNewsDigest query "${query}" failed`, error);
+      console.error(`[googleNews] market news query "${query}" failed`, error);
     }
   }
 
