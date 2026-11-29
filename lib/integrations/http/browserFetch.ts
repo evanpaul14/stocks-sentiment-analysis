@@ -12,13 +12,35 @@ const PROFILES: Browser[] = ["chrome142", "chrome151", "firefox144", "firefox158
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
-const clients = new Map<Browser, Impit>();
+/** A non-2xx response. `retryAfterMs` is parsed from the Retry-After header when present. */
+export class HttpStatusError extends Error {
+  constructor(
+    readonly url: string,
+    readonly status: number,
+    readonly retryAfterMs: number | null,
+    detail: string
+  ) {
+    super(`${url} responded ${status} (${detail})`);
+    this.name = "HttpStatusError";
+  }
+}
 
-function clientFor(browser: Browser): Impit {
-  let client = clients.get(browser);
+function parseRetryAfter(value: string | null): number | null {
+  if (!value) return null;
+  const seconds = Number(value);
+  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+  const date = Date.parse(value);
+  return Number.isNaN(date) ? null : Math.max(0, date - Date.now());
+}
+
+const clients = new Map<string, Impit>();
+
+function clientFor(browser: Browser, proxyUrl?: string): Impit {
+  const key = `${browser}|${proxyUrl ?? ""}`;
+  let client = clients.get(key);
   if (!client) {
-    client = new Impit({ browser, timeout: REQUEST_TIMEOUT_MS });
-    clients.set(browser, client);
+    client = new Impit({ browser, timeout: REQUEST_TIMEOUT_MS, proxyUrl });
+    clients.set(key, client);
   }
   return client;
 }
@@ -27,17 +49,31 @@ function randomProfile(): Browser {
   return PROFILES[Math.floor(Math.random() * PROFILES.length)];
 }
 
-/** GETs `url` impersonating a random real browser; throws on a non-2xx status. */
+export interface BrowserFetchOptions {
+  headers?: Record<string, string>;
+  /** e.g. `socks5://127.0.0.1:40000` (Cloudflare WARP in proxy mode). */
+  proxyUrl?: string;
+}
+
+/**
+ * GETs `url` impersonating a random real browser. Throws `HttpStatusError` on
+ * a non-2xx status; network/proxy failures throw impit's own errors.
+ */
 export async function browserFetchText(
   url: string,
-  headers: Record<string, string> = {}
+  { headers = {}, proxyUrl }: BrowserFetchOptions = {}
 ): Promise<string> {
   const browser = randomProfile();
-  const response = await clientFor(browser).fetch(url, {
+  const response = await clientFor(browser, proxyUrl).fetch(url, {
     headers: { "Accept-Language": "en-US,en;q=0.9", ...headers },
   });
   if (!response.ok) {
-    throw new Error(`${url} responded ${response.status} (as ${browser})`);
+    throw new HttpStatusError(
+      url,
+      response.status,
+      parseRetryAfter(response.headers.get("retry-after")),
+      `as ${browser}${proxyUrl ? " via proxy" : ""}`
+    );
   }
   return response.text();
 }

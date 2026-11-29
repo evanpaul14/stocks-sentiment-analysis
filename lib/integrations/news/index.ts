@@ -7,8 +7,20 @@ import type { NewsArticle } from "./types";
 export type { NewsArticle } from "./types";
 
 const ARTICLES_CACHE_TTL_MS =
-  Number(process.env.NEWS_ARTICLES_CACHE_TTL_SECONDS ?? 600) * 1000;
+  Number(process.env.NEWS_ARTICLES_CACHE_TTL_SECONDS ?? 1800) * 1000;
 const articlesCache = new TtlCache<NewsArticle[]>(ARTICLES_CACHE_TTL_MS);
+
+/**
+ * Last good result per symbol, kept much longer than the main cache. Served
+ * when every source errors or comes back thin (e.g. Google is rate-limiting
+ * and Yahoo/Alpaca have nothing for a small ticker): day-old headlines beat
+ * an empty page.
+ */
+const STALE_ARTICLES_TTL_MS = 24 * 60 * 60 * 1000;
+const staleArticlesCache = new TtlCache<NewsArticle[]>(STALE_ARTICLES_TTL_MS, 1000);
+
+/** Fetched once per symbol and sliced per caller; `limit` above this is capped. */
+const MAX_ARTICLES = 10;
 
 /** A source returning fewer than this is treated as too thin; keep trying, keep the best. */
 const MIN_USEFUL_ARTICLES = 3;
@@ -27,31 +39,42 @@ const SOURCES: Array<{
  * Per-ticker news, used by /api/search (sentiment excluded, kept fast) and
  * the stock page's sentiment stream. Falls back Google News -> Yahoo -> Alpaca
  * when a source errors (e.g. Google's 429s) or comes back empty. Cached per
- * query+limit so reloading the same stock page doesn't re-fetch the feed (or
+ * symbol so reloading the same stock page doesn't re-fetch the feed (or
  * re-trigger the sentiment stream's per-article classification loop) within
- * the TTL; empty results are not cached so an outage doesn't stick.
+ * the TTL; empty results are not cached so an outage doesn't stick. If every
+ * source comes back thin, the last good result (up to a day old) is served.
  */
 export async function getNewsArticles(
   symbol: string,
   limit = 10
 ): Promise<NewsArticle[]> {
-  const key = `${symbol.toUpperCase()}:${limit}`;
+  // Keyed by symbol alone (not limit) so a 6-article and a 10-article caller
+  // share one upstream fetch.
+  const key = symbol.toUpperCase();
   const articles = await articlesCache.getOrCompute(key, async () => {
     let best: NewsArticle[] = [];
     for (const source of SOURCES) {
       try {
-        const result = await source.fetch(symbol, limit);
-        if (result.length >= Math.min(MIN_USEFUL_ARTICLES, limit)) return result;
+        const result = await source.fetch(symbol, MAX_ARTICLES);
+        if (result.length >= MIN_USEFUL_ARTICLES) {
+          staleArticlesCache.set(key, result);
+          return result;
+        }
         if (result.length > best.length) best = result;
         console.warn(`[news] ${source.name} returned ${result.length} articles for ${symbol}`);
       } catch (error) {
         console.error(`[news] ${source.name} failed for ${symbol}`, error);
       }
     }
+    const stale = staleArticlesCache.get(key);
+    if (stale && stale.length > best.length) {
+      console.warn(`[news] serving last good result (${stale.length} articles) for ${symbol}`);
+      return stale;
+    }
     return best;
   });
   if (articles.length === 0) articlesCache.delete(key);
-  return articles;
+  return articles.slice(0, limit);
 }
 
 /** Tried in order for the market digest; each later source only tops up what's missing. */

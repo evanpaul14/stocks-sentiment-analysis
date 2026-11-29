@@ -1,5 +1,5 @@
 import Parser from "rss-parser";
-import { browserFetchText } from "../http/browserFetch";
+import { browserFetchText, HttpStatusError } from "../http/browserFetch";
 import { stripHtml, type NewsArticle } from "./types";
 
 interface GoogleNewsItem {
@@ -22,11 +22,73 @@ function extractSourceName(source: GoogleNewsItem["source"]): string {
   return source._ ?? "Unknown";
 }
 
+/**
+ * Egress routes to Google News, tried in order. The VPS's own IP goes first;
+ * with GOOGLE_NEWS_PROXY_URL set (e.g. Cloudflare WARP's local SOCKS proxy,
+ * `socks5://127.0.0.1:40000`) the proxy is only used once direct is
+ * rate-limited, and stays the active route until direct's
+ * cooldown ends.
+ *
+ * Each route has its own circuit breaker: after a 429 it's skipped until the
+ * cooldown passes. Retrying a rate-limited IP just extends Google's block, and
+ * skipping it means callers fall straight through to Yahoo/Alpaca instead of
+ * paying for a doomed request first.
+ */
+interface Route {
+  name: string;
+  proxyUrl?: string;
+  blockedUntil: number;
+}
+
+const RATE_LIMIT_COOLDOWN_MS =
+  Number(process.env.GOOGLE_NEWS_COOLDOWN_SECONDS ?? 1200) * 1000;
+/** A dead proxy (WARP daemon down) is retried sooner than a rate-limited IP. */
+const PROXY_FAILURE_COOLDOWN_MS = 60_000;
+
+const routes: Route[] = [
+  { name: "direct", blockedUntil: 0 },
+  ...(process.env.GOOGLE_NEWS_PROXY_URL
+    ? [{ name: "proxy", proxyUrl: process.env.GOOGLE_NEWS_PROXY_URL, blockedUntil: 0 }]
+    : []),
+];
+
+function isRateLimit(error: unknown): error is HttpStatusError {
+  // Google serves its "unusual traffic" page as a 503 as well as plain 429s.
+  return error instanceof HttpStatusError && (error.status === 429 || error.status === 503);
+}
+
+async function fetchGoogleXml(url: string): Promise<string> {
+  let lastError: unknown = null;
+  for (const route of routes) {
+    if (Date.now() < route.blockedUntil) continue;
+    try {
+      return await browserFetchText(url, { proxyUrl: route.proxyUrl });
+    } catch (error) {
+      lastError = error;
+      if (isRateLimit(error)) {
+        const cooldown = Math.max(error.retryAfterMs ?? 0, RATE_LIMIT_COOLDOWN_MS);
+        route.blockedUntil = Date.now() + cooldown;
+        console.warn(
+          `[googleNews] ${route.name} route rate-limited (${error.status}); pausing ${Math.round(cooldown / 60_000)}m`
+        );
+        continue;
+      }
+      if (route.proxyUrl && !(error instanceof HttpStatusError)) {
+        route.blockedUntil = Date.now() + PROXY_FAILURE_COOLDOWN_MS;
+        console.warn(`[googleNews] proxy route failed`, error);
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError ?? new Error("Google News paused after rate limiting (all routes cooling down)");
+}
+
 async function fetchGoogleItems(query: string): Promise<GoogleNewsItem[]> {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(
     query
   )}&hl=en-US&gl=US&ceid=US:en`;
-  const xml = await browserFetchText(url);
+  const xml = await fetchGoogleXml(url);
   const feed = await parser.parseString(xml);
   return feed.items ?? [];
 }
