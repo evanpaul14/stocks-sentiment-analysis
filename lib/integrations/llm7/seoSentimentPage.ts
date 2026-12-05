@@ -152,15 +152,6 @@ function wordCount(sections: SeoPageSections): number {
  * the richer, data-point-driven fallback text is the better result. */
 const MIN_ACCEPTABLE_WORDS = 220;
 
-function averageRecentSentiment(overlay: SentimentPricePoint[]): number {
-  return (
-    overlay
-      .filter((p) => p.averageSentiment != null)
-      .slice(-14)
-      .reduce((sum, p, _, arr) => sum + (p.averageSentiment ?? 0) / arr.length, 0) || 0
-  );
-}
-
 export interface GeneratedSections {
   sections: SeoPageSections;
   /** False whenever `sections` is reused stale content or the generic template rather than
@@ -277,7 +268,7 @@ export async function generateIndexWeeklyRecapSections(
     return fallback();
   }
 
-  const recentAvg = averageRecentSentiment(input.overlay);
+  const recentAvg = buildDataPoints(input.overlay).recentAvgSentiment;
 
   const prompt = `Index: ${input.companyName} (${input.ticker})
 Week of: ${input.weekOfLabel}
