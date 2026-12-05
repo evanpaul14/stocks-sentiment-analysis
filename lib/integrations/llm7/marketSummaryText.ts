@@ -75,11 +75,11 @@ export async function generateMarketSummaryText(
     "Today's index performances:\n" +
     `${indexLines}\n\n` +
     "Headline digest:\n" +
-    `${headlineLines}\n` +
+    `${headlineLines}\n\n` +
     "Task: Write a two paragraph summary of today's market session. " +
     "Explain the overall tone (risk-on/off, rally, selloff, mixed), " +
-    "the most significant macro or sector drivers, and any notable themes from the headlines." +
-    "Be as detailed as possible with information given while still being concise and easy to read." +
+    "the most significant macro or sector drivers, and any notable themes from the headlines. " +
+    "Be as detailed as possible with information given while still being concise and easy to read. " +
     "Avoid hype and keep it factual.\n\n" +
     "Rules:\n" +
     "- Use the index data to anchor the narrative (e.g. whether moves were broad or uneven)\n" +
