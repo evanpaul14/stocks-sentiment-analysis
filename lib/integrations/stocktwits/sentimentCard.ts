@@ -2,6 +2,7 @@ import { collectStockTwitsMessages } from "./stream";
 import { calculateStockTwitsSentiment, type StockTwitsSentimentResult } from "./sentiment";
 import { buildStockTwitsMessageFeed, type FeedMessage } from "./media";
 import { TtlCache } from "@/lib/cache/memory";
+import { envNumber } from "@/lib/utils/env";
 
 export interface StockTwitsSentimentCard {
   sentiment: StockTwitsSentimentResult;
@@ -9,7 +10,7 @@ export interface StockTwitsSentimentCard {
 }
 
 const CACHE_TTL_MS =
-  Number(process.env.STOCKTWITS_SYMBOL_SENTIMENT_CACHE_TTL_SECONDS ?? 180) * 1000;
+  envNumber("STOCKTWITS_SYMBOL_SENTIMENT_CACHE_TTL_SECONDS", 180) * 1000;
 const cardCache = new TtlCache<StockTwitsSentimentCard>(CACHE_TTL_MS);
 
 /** Bullish/bearish ratios + message feed for a ticker's StockTwits sentiment card. */

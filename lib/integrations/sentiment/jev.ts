@@ -1,4 +1,5 @@
 import type { SentimentLabel } from "./promptTemplates";
+import { envNumber } from "@/lib/utils/env";
 
 const ENDPOINT = "https://api.typesafe.ai/v1/systemone";
 const DEFAULT_MODEL = "jev-latest";
@@ -30,7 +31,7 @@ export async function classifyWithJev(
   if (!isEnabled()) return null;
 
   const timeoutMs =
-    Number(process.env.TYPESAFE_TIMEOUT_SECONDS ?? DEFAULT_TIMEOUT_SECONDS) *
+    envNumber("TYPESAFE_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) *
     1000;
 
   const controller = new AbortController();
@@ -103,7 +104,7 @@ export async function classifyBatchWithJev(
   if (!isEnabled() || articles.length === 0) return null;
 
   const timeoutMs =
-    Number(process.env.TYPESAFE_TIMEOUT_SECONDS ?? DEFAULT_TIMEOUT_SECONDS) *
+    envNumber("TYPESAFE_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) *
     1000;
 
   const controller = new AbortController();

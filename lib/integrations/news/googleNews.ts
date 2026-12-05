@@ -1,6 +1,7 @@
 import Parser from "rss-parser";
 import { browserFetchText, HttpStatusError } from "../http/browserFetch";
 import { stripHtml, type NewsArticle } from "./types";
+import { envNumber } from "@/lib/utils/env";
 
 interface GoogleNewsItem {
   title?: string;
@@ -41,7 +42,7 @@ interface Route {
 }
 
 const RATE_LIMIT_COOLDOWN_MS =
-  Number(process.env.GOOGLE_NEWS_COOLDOWN_SECONDS ?? 1200) * 1000;
+  envNumber("GOOGLE_NEWS_COOLDOWN_SECONDS", 1200) * 1000;
 /** A dead proxy (WARP daemon down) is retried sooner than a rate-limited IP. */
 const PROXY_FAILURE_COOLDOWN_MS = 60_000;
 

@@ -1,8 +1,9 @@
 import { fetchTrendingSymbols } from "./trending";
 import { TtlCache } from "@/lib/cache/memory";
+import { envNumber } from "@/lib/utils/env";
 
 const SUMMARY_CACHE_TTL_MS =
-  Number(process.env.STOCKTWITS_SUMMARY_CACHE_TTL_SECONDS ?? 600) * 1000;
+  envNumber("STOCKTWITS_SUMMARY_CACHE_TTL_SECONDS", 600) * 1000;
 const summaryCache = new TtlCache<string | null>(SUMMARY_CACHE_TTL_MS);
 
 /** Cached one-line AI/StockTwits-derived blurb for hover popovers in trending lists. */

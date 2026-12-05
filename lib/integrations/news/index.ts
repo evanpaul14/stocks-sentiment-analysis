@@ -3,11 +3,12 @@ import { fetchGoogleMarketNews, fetchGoogleNews } from "./googleNews";
 import { fetchYahooMarketNews, fetchYahooNews } from "./yahooNews";
 import { fetchAlpacaMarketNews, fetchAlpacaNews } from "./alpacaNews";
 import type { NewsArticle } from "./types";
+import { envNumber } from "@/lib/utils/env";
 
 export type { NewsArticle } from "./types";
 
 const ARTICLES_CACHE_TTL_MS =
-  Number(process.env.NEWS_ARTICLES_CACHE_TTL_SECONDS ?? 1800) * 1000;
+  envNumber("NEWS_ARTICLES_CACHE_TTL_SECONDS", 1800) * 1000;
 const articlesCache = new TtlCache<NewsArticle[]>(ARTICLES_CACHE_TTL_MS);
 
 /**

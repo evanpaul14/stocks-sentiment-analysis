@@ -1,4 +1,5 @@
 import { llm7Client, llm7Model } from "./client";
+import { envNumber } from "@/lib/utils/env";
 
 const DEFAULT_CLOUDFLARE_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -70,7 +71,7 @@ async function generateWithCloudflare(opts: GenerateTextOptions): Promise<string
     : (process.env.CLOUDFLARE_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_TEXT_MODEL);
   const timeoutMs =
     opts.cloudflareTimeoutMs ??
-    Number(process.env.CLOUDFLARE_TEXT_TIMEOUT_SECONDS ?? DEFAULT_CLOUDFLARE_TEXT_TIMEOUT_SECONDS) *
+    envNumber("CLOUDFLARE_TEXT_TIMEOUT_SECONDS", DEFAULT_CLOUDFLARE_TEXT_TIMEOUT_SECONDS) *
       1000;
   const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`;
 
@@ -118,7 +119,7 @@ async function generateWithGoogle(opts: GenerateTextOptions): Promise<string | n
   const model = process.env.GOOGLE_TEXT_MODEL ?? DEFAULT_GOOGLE_TEXT_MODEL;
   const timeoutMs =
     opts.googleTimeoutMs ??
-    Number(process.env.GOOGLE_TEXT_TIMEOUT_SECONDS ?? DEFAULT_GOOGLE_TEXT_TIMEOUT_SECONDS) * 1000;
+    envNumber("GOOGLE_TEXT_TIMEOUT_SECONDS", DEFAULT_GOOGLE_TEXT_TIMEOUT_SECONDS) * 1000;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
   // Gemma on the Gemini API doesn't reliably accept systemInstruction, so the

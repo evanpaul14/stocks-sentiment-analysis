@@ -1,5 +1,6 @@
 import type { SentimentLabel } from "./promptTemplates";
 import { SlidingWindowRateLimiter } from "./rateLimiter";
+import { envNumber } from "@/lib/utils/env";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions";
 const DEFAULT_MODEL = "gemini-decision-1";
@@ -17,7 +18,7 @@ const SENTIMENT_CRITERIA = {
 
 // Free tier allows 200 requests/minute.
 const rateLimiter = new SlidingWindowRateLimiter(
-  Number(process.env.GEMINI_DECISION_MAX_CALLS_PER_MINUTE ?? 200),
+  envNumber("GEMINI_DECISION_MAX_CALLS_PER_MINUTE", 200),
   60_000
 );
 
@@ -38,7 +39,7 @@ export async function classifyWithGeminiDecision(
   if (!isEnabled()) return null;
 
   const timeoutMs =
-    Number(process.env.GEMINI_DECISION_TIMEOUT_SECONDS ?? DEFAULT_TIMEOUT_SECONDS) *
+    envNumber("GEMINI_DECISION_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) *
     1000;
 
   await rateLimiter.waitForSlot();

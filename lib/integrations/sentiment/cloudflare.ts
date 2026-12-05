@@ -1,4 +1,5 @@
 import { buildSentimentPrompt, extractSentimentLabel, type SentimentLabel } from "./promptTemplates";
+import { envNumber } from "@/lib/utils/env";
 
 const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_TIMEOUT_SECONDS = 3;
@@ -23,7 +24,7 @@ export async function classifyWithCloudflare(
 
   const model = process.env.CLOUDFLARE_SENTIMENT_MODEL ?? DEFAULT_MODEL;
   const timeoutMs =
-    Number(process.env.CLOUDFLARE_TIMEOUT_SECONDS ?? DEFAULT_TIMEOUT_SECONDS) *
+    envNumber("CLOUDFLARE_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) *
     1000;
   const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`;
 

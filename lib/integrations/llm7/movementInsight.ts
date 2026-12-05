@@ -2,6 +2,7 @@ import { generateText, llmAvailable } from "./generate";
 import { fetchFinnhubCompanyNews, type Headline } from "@/lib/integrations/news/finnhub";
 import { getNewsArticles } from "@/lib/integrations/news";
 import { TtlCache } from "@/lib/cache/memory";
+import { envNumber } from "@/lib/utils/env";
 
 const MOVEMENT_THRESHOLD_PERCENT = 3;
 
@@ -11,7 +12,7 @@ export interface MovementInsight {
 }
 
 const CACHE_TTL_MS =
-  Number(process.env.MOVEMENT_INSIGHT_CACHE_TTL_SECONDS ?? 900) * 1000;
+  envNumber("MOVEMENT_INSIGHT_CACHE_TTL_SECONDS", 900) * 1000;
 const insightCache = new TtlCache<MovementInsight | null>(CACHE_TTL_MS);
 
 async function getCatalystHeadlines(

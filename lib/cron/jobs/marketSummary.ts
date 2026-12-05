@@ -12,10 +12,9 @@ import { formatDateLabel, formatDateLabelWithWeekday, todayInEastern } from "@/l
 import * as marketSummary from "@/lib/db/queries/marketWrap";
 import * as sendLog from "@/lib/db/queries/marketWrapSendLog";
 import { buildMarketSummaryEmailHtml } from "@/lib/email/marketSummaryEmail";
+import { envNumber } from "@/lib/utils/env";
 
-const MARKET_SUMMARY_MAX_HEADLINES = Number(
-  process.env.MARKET_SUMMARY_MAX_HEADLINES ?? 8
-);
+const MARKET_SUMMARY_MAX_HEADLINES = envNumber("MARKET_SUMMARY_MAX_HEADLINES", 8);
 
 /** Short index names for the title, e.g. "Nasdaq" instead of "Nasdaq Composite". */
 const INDEX_SHORT_NAMES: Record<string, string> = {

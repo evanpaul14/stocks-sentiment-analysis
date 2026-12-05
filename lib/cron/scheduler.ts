@@ -5,6 +5,7 @@ import { runOnceForDate } from "./lock";
 import { isNyseTradingDay } from "@/lib/integrations/nyseCalendar";
 import { currentEasternTime, todayInEastern } from "@/lib/utils/dates";
 import * as marketSummary from "@/lib/db/queries/marketWrap";
+import { envNumber } from "@/lib/utils/env";
 
 const EASTERN_TZ = "America/New_York";
 
@@ -14,8 +15,8 @@ function isEnabled(name: string, defaultValue = true): boolean {
   return raw !== "0" && raw.toLowerCase() !== "false";
 }
 
-const RELEASE_HOUR = Number(process.env.MARKET_SUMMARY_RELEASE_HOUR ?? 16);
-const RELEASE_MINUTE = Number(process.env.MARKET_SUMMARY_RELEASE_MINUTE ?? 15);
+const RELEASE_HOUR = envNumber("MARKET_SUMMARY_RELEASE_HOUR", 16);
+const RELEASE_MINUTE = envNumber("MARKET_SUMMARY_RELEASE_MINUTE", 15);
 
 async function catchUpMarketSummaryIfNeeded() {
   const today = todayInEastern();
