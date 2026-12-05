@@ -179,7 +179,7 @@ See `.env.example` for the full list with comments. Everything is optional excep
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only; used for account deletion, never exposed client-side
 - `INDEXNOW_KEY` — IndexNow push-to-index verification
 - `SITE_BASE_URL`, `DATABASE_FILENAME` — site/infra config
-- `ENABLE_MARKET_SUMMARY`, `ENABLE_MAG7_SENTIMENT` — feature toggles for the cron jobs
+- `ENABLE_MARKET_SUMMARY`, `ENABLE_SENTIMENT_BACKFILL` — feature toggles for the cron jobs (the backfill also honors its old name, `ENABLE_MAG7_SENTIMENT`)
 - `UMAMI_SCRIPT_URL`, `UMAMI_WEBSITE_ID` — optional self-hosted analytics
 
 ## Scripts

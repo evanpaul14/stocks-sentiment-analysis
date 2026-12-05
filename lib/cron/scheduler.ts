@@ -1,6 +1,6 @@
 import cron from "node-cron";
 import { runMarketSummaryJob } from "./jobs/marketSummary";
-import { runMag7SentimentJob } from "./jobs/mag7Backfill";
+import { runSentimentBackfillJob } from "./jobs/sentimentBackfill";
 import { runOnceForDate } from "./lock";
 import { isNyseTradingDay } from "@/lib/integrations/nyseCalendar";
 import { currentEasternTime, todayInEastern } from "@/lib/utils/dates";
@@ -36,7 +36,7 @@ async function catchUpMarketSummaryIfNeeded() {
 
 let started = false;
 
-/** Registers the daily market-summary and weekly MAG7 backfill cron jobs. */
+/** Registers the daily market-summary and weekly sentiment backfill cron jobs. */
 export function startScheduler(): void {
   if (started) return;
   started = true;
@@ -56,12 +56,13 @@ export function startScheduler(): void {
     );
   }
 
-  if (isEnabled("ENABLE_MAG7_SENTIMENT")) {
+  // ENABLE_MAG7_SENTIMENT is the job's old name, still honored so existing .env files keep working.
+  if (isEnabled("ENABLE_SENTIMENT_BACKFILL", isEnabled("ENABLE_MAG7_SENTIMENT"))) {
     cron.schedule(
       "0 0 6 * * 0",
       async () => {
         const today = todayInEastern();
-        await runOnceForDate("mag7-backfill", today, runMag7SentimentJob);
+        await runOnceForDate("sentiment-backfill", today, runSentimentBackfillJob);
       },
       { timezone: EASTERN_TZ }
     );
