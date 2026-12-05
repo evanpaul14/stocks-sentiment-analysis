@@ -1,3 +1,7 @@
+import { SENTIMENT_LABELS, isSentimentLabel, type SentimentLabel } from "@/lib/sentiment/labels";
+
+export type { SentimentLabel };
+
 export function buildSentimentPrompt(
   companyName: string,
   articleTitle: string,
@@ -12,10 +16,6 @@ Do not assume anything not explicitly stated in the title or description.
 Respond with only one word and nothing else: positive, negative, or neutral.`;
 }
 
-export type SentimentLabel = "positive" | "negative" | "neutral";
-
-const LABELS: SentimentLabel[] = ["positive", "negative", "neutral"];
-
 /** Choice criteria for the structured classifiers (Jev, Gemini Decision), kept identical so
  * the two are interchangeable. */
 export const SENTIMENT_CRITERIA: Record<SentimentLabel, string> = {
@@ -29,7 +29,7 @@ export const SENTIMENT_CRITERIA: Record<SentimentLabel, string> = {
 
 /** Narrows a structured classifier's `choice` to a label; null for anything else. */
 export function toSentimentLabel(choice: unknown): SentimentLabel | null {
-  return LABELS.includes(choice as SentimentLabel) ? (choice as SentimentLabel) : null;
+  return isSentimentLabel(choice) ? choice : null;
 }
 
 /**
@@ -42,9 +42,7 @@ export function extractSentimentLabel(raw: string | null | undefined): Sentiment
   const cleaned = raw.trim().toLowerCase();
 
   const bareWord = cleaned.replace(/[^a-z]/g, "");
-  if (LABELS.includes(bareWord as SentimentLabel)) {
-    return bareWord as SentimentLabel;
-  }
+  if (isSentimentLabel(bareWord)) return bareWord;
 
   try {
     const parsed = JSON.parse(raw);
@@ -54,15 +52,13 @@ export function extractSentimentLabel(raw: string | null | undefined): Sentiment
         : parsed?.sentiment ?? parsed?.label ?? parsed?.value;
     if (typeof candidate === "string") {
       const normalized = candidate.trim().toLowerCase();
-      if (LABELS.includes(normalized as SentimentLabel)) {
-        return normalized as SentimentLabel;
-      }
+      if (isSentimentLabel(normalized)) return normalized;
     }
   } catch {
     // not JSON, fall through to regex search
   }
 
-  for (const label of LABELS) {
+  for (const label of SENTIMENT_LABELS) {
     if (new RegExp(`\\b${label}\\b`).test(cleaned)) return label;
   }
 

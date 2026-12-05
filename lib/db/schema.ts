@@ -6,6 +6,7 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import { SENTIMENT_LABELS } from "../sentiment/labels";
 
 /** Unsplash thumbnail cache, keyed by a hash of the article link/title. */
 export const articleImage = sqliteTable("article_image", {
@@ -75,7 +76,7 @@ export const sentimentHistory = sqliteTable(
     articleSource: text("article_source"),
     articlePublishedAt: text("article_published_at"),
     sentiment: text("sentiment", {
-      enum: ["positive", "negative", "neutral"],
+      enum: SENTIMENT_LABELS,
     }).notNull(),
     analyzedAt: text("analyzed_at")
       .notNull()

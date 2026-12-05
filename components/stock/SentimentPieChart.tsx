@@ -1,8 +1,7 @@
 "use client";
 
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
-
-export type SentimentLabel = "positive" | "negative" | "neutral";
+import type { SentimentLabel } from "@/lib/sentiment/labels";
 
 export const SENTIMENT_COLORS: Record<SentimentLabel, string> = {
   positive: "var(--color-chart-1)",

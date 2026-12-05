@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import type { NewsArticle } from "@/lib/integrations/news";
-import type { SentimentLabel } from "@/components/stock/SentimentPieChart";
+import type { SentimentLabel } from "@/lib/sentiment/labels";
 import { SENTIMENT_TEXT_COLORS } from "@/components/stock/SentimentPieChart";
 
 const SentimentPieChart = dynamic(

@@ -1,8 +1,7 @@
 import { and, desc, eq, gte } from "drizzle-orm";
 import { db } from "../client";
 import { sentimentHistory } from "../schema";
-
-export type SentimentLabel = "positive" | "negative" | "neutral";
+import type { SentimentLabel } from "@/lib/sentiment/labels";
 
 export interface NewSentimentRecord {
   ticker: string;
