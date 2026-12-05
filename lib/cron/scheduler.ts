@@ -27,7 +27,7 @@ async function catchUpMarketSummaryIfNeeded() {
     hour > RELEASE_HOUR || (hour === RELEASE_HOUR && minute >= RELEASE_MINUTE);
   if (!pastReleaseTime) return;
 
-  const existing = await marketSummary.getByDate(today);
+  const existing = marketSummary.getByDate(today);
   if (existing) return;
 
   console.log(`[cron] catch-up: generating today's (${today}) market summary now`);

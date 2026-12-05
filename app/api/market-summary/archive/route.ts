@@ -3,7 +3,7 @@ import { withRateLimit } from "@/lib/ratelimit/withRateLimit";
 import * as marketSummary from "@/lib/db/queries/marketWrap";
 
 async function handler() {
-  const archive = await marketSummary.listArchive(60);
+  const archive = marketSummary.listArchive(60);
   return NextResponse.json(archive);
 }
 

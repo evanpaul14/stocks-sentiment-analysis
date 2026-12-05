@@ -26,9 +26,7 @@ export async function classifyAndPersist(
   // Empty links are stored as NULL, which the (ticker, link) unique index never dedupes.
   const linkOf = (article: NewsArticle) => article.link || null;
 
-  const existing = await Promise.all(
-    articles.map((article) => sentimentHistory.findExisting(ticker, linkOf(article)))
-  );
+  const existing = articles.map((article) => sentimentHistory.findExisting(ticker, linkOf(article)));
 
   const pending = articles.filter((_, i) => !existing[i]);
   const classified =
@@ -52,7 +50,7 @@ export async function classifyAndPersist(
       }
 
       try {
-        const inserted = await sentimentHistory.insert({
+        const inserted = sentimentHistory.insert({
           ticker,
           articleTitle: article.title,
           articleLink: linkOf(article),

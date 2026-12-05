@@ -11,7 +11,7 @@ export async function generateMetadata({
   params,
 }: MarketSummarySlugPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const record = await marketSummary.getBySlug(slug);
+  const record = marketSummary.getBySlug(slug);
   if (!record) return {};
   const description = record.body.slice(0, 160);
   const canonical = `/market-summary/${slug}`;
@@ -39,7 +39,7 @@ export const dynamic = "force-dynamic";
 
 export default async function MarketSummarySlugPage({ params }: MarketSummarySlugPageProps) {
   const { slug } = await params;
-  const record = await marketSummary.getBySlug(slug);
+  const record = marketSummary.getBySlug(slug);
   if (!record) notFound();
 
   return (

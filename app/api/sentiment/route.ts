@@ -25,7 +25,7 @@ async function handler(request: NextRequest) {
     return NextResponse.json({ error: "Missing ticker or link" }, { status: 400 });
   }
 
-  const existing = await sentimentHistory.findExisting(ticker, link);
+  const existing = sentimentHistory.findExisting(ticker, link);
   if (existing) {
     return NextResponse.json({ sentiment: existing.sentiment, cached: true });
   }

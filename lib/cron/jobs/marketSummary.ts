@@ -80,7 +80,7 @@ export async function generateAndPersistMarketSummary(dateKey: string) {
 
 /** Generates (or reuses) a market summary for dateKey. Idempotent per date. */
 export async function ensureMarketSummaryForDate(dateKey: string) {
-  const existing = await marketSummary.getByDate(dateKey);
+  const existing = marketSummary.getByDate(dateKey);
   if (existing) return existing;
   return generateAndPersistMarketSummary(dateKey);
 }

@@ -13,7 +13,7 @@ export interface NewSentimentRecord {
 }
 
 /** Mirrors the old app's dedupe rule: only skip when the article has a link. */
-export async function findExisting(
+export function findExisting(
   ticker: string,
   articleLink: string | null
 ) {
@@ -23,7 +23,7 @@ export async function findExisting(
       eq(sentimentHistory.ticker, ticker),
       eq(sentimentHistory.articleLink, articleLink)
     ),
-  });
+  }).sync();
 }
 
 /**
@@ -33,7 +33,7 @@ export async function findExisting(
  * `articleLink` never conflict (SQLite treats NULLs as distinct in a unique
  * index), matching `findExisting`'s "only dedupe when there's a link" rule.
  */
-export async function insert(record: NewSentimentRecord) {
+export function insert(record: NewSentimentRecord) {
   const inserted = db
     .insert(sentimentHistory)
     .values(record)
@@ -45,12 +45,12 @@ export async function insert(record: NewSentimentRecord) {
 }
 
 /** Used for the 90-day sentiment-vs-price overlay chart. */
-export async function listSince(ticker: string, sinceIso: string) {
+export function listSince(ticker: string, sinceIso: string) {
   return db.query.sentimentHistory.findMany({
     where: and(
       eq(sentimentHistory.ticker, ticker),
       gte(sentimentHistory.analyzedAt, sinceIso)
     ),
     orderBy: desc(sentimentHistory.analyzedAt),
-  });
+  }).sync();
 }

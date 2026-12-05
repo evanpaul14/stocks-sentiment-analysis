@@ -7,7 +7,7 @@ async function handler(
   context: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await context.params;
-  const record = await marketSummary.getBySlug(slug);
+  const record = marketSummary.getBySlug(slug);
   if (!record) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

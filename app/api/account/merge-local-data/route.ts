@@ -44,7 +44,7 @@ export const POST = withRateLimit(
     if (watchlist.length > 0) {
       watchlistItems.mergeFromLocal(userId, watchlist, MAX_WATCHLIST_ITEMS);
     }
-    if (searchHistory.length > 0) await searchHistoryItems.mergeFromLocal(userId, searchHistory);
+    if (searchHistory.length > 0) searchHistoryItems.mergeFromLocal(userId, searchHistory);
 
     return new NextResponse(null, { status: 204 });
   }

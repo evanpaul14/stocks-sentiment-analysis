@@ -15,17 +15,17 @@ export interface SentimentPageCacheRecord {
   generatedAt?: string;
 }
 
-export async function getBySlug(slug: string) {
+export function getBySlug(slug: string) {
   return db.query.sentimentPageCache.findFirst({
     where: eq(sentimentPageCache.slug, slug),
-  });
+  }).sync();
 }
 
 /** Slug + last-refresh timestamp for every cached page — used to set sitemap `lastmod`. */
-export async function listSlugsAndGeneratedAt() {
+export function listSlugsAndGeneratedAt() {
   return db.query.sentimentPageCache.findMany({
     columns: { slug: true, generatedAt: true },
-  });
+  }).sync();
 }
 
 export function isFresh(row: { expiresAt: string }) {

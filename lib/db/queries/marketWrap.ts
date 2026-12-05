@@ -15,29 +15,29 @@ export interface NewMarketWrap {
   imagePhotographerProfileUrl?: string | null;
 }
 
-export async function getLatest() {
+export function getLatest() {
   return db.query.marketWrap.findFirst({
     orderBy: desc(marketWrap.date),
-  });
+  }).sync();
 }
 
-export async function getByDate(date: string) {
+export function getByDate(date: string) {
   return db.query.marketWrap.findFirst({
     where: eq(marketWrap.date, date),
-  });
+  }).sync();
 }
 
-export async function getBySlug(slug: string) {
+export function getBySlug(slug: string) {
   return db.query.marketWrap.findFirst({
     where: eq(marketWrap.slug, slug),
-  });
+  }).sync();
 }
 
-export async function listArchive(limit = 10) {
+export function listArchive(limit = 10) {
   return db.query.marketWrap.findMany({
     orderBy: desc(marketWrap.date),
     limit,
-  });
+  }).sync();
 }
 
 /** Insert, or overwrite the same-day row if a regenerate ran twice (date is UNIQUE). */

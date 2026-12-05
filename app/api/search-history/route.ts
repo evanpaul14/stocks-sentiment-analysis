@@ -12,7 +12,7 @@ export const GET = withRateLimit(
     const userId = await getCurrentUserId(request);
     if (!userId) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
 
-    const entries = await searchHistoryItems.listForUser(userId);
+    const entries = searchHistoryItems.listForUser(userId);
     return NextResponse.json({ queries: entries.map((e) => e.query) });
   }
 );
@@ -27,7 +27,7 @@ export const POST = withRateLimit(
     const query = parseSearchQuery(body?.query);
     if (!query) return NextResponse.json({ error: "A valid query is required" }, { status: 400 });
 
-    await searchHistoryItems.record(userId, query);
+    searchHistoryItems.record(userId, query);
     return new NextResponse(null, { status: 204 });
   }
 );

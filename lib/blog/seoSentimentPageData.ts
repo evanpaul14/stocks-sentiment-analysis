@@ -174,7 +174,7 @@ export const getSeoSentimentPageData = cache(async function getSeoSentimentPageD
   const company = findSeoCompanyBySlug(slug);
   if (!company) return null;
 
-  const cached = await sentimentPageCache.getBySlug(slug);
+  const cached = sentimentPageCache.getBySlug(slug);
   if (cached && sentimentPageCache.isFresh(cached)) {
     // DB-cache-backed (see getOrFetchUnsplashImage), so this is a cheap local
     // lookup on a cache hit, not a re-fetch from Unsplash.

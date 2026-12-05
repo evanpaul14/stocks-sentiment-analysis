@@ -24,7 +24,7 @@ async function handler(request: NextRequest) {
   try {
     await addMemberToMailgunList(email);
 
-    const latest = await marketSummary.getLatest();
+    const latest = marketSummary.getLatest();
     if (latest) {
       await sendMarketSummaryToRecipient(
         email,

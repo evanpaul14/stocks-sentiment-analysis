@@ -12,7 +12,7 @@ export const GET = withRateLimit(
     const userId = await getCurrentUserId(request);
     if (!userId) return NextResponse.json({ error: "unauthenticated" }, { status: 401 });
 
-    const entries = await watchlistItems.listForUser(userId);
+    const entries = watchlistItems.listForUser(userId);
     return NextResponse.json({ entries });
   }
 );

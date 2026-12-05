@@ -80,7 +80,7 @@ export async function getOrFetchUnsplashImage(
   cacheKey: string,
   query: string
 ): Promise<CachedImage | null> {
-  const existing = await articleImage.getByKey(cacheKey);
+  const existing = articleImage.getByKey(cacheKey);
   if (existing) {
     const attribution = existing.attributionJson ? JSON.parse(existing.attributionJson) : {};
     return {
@@ -111,7 +111,7 @@ export async function getOrFetchUnsplashImage(
     photo.user.links?.html ?? `https://unsplash.com/@${photo.user.username}`
   );
 
-  const saved = await articleImage.insertIfAbsent({
+  const saved = articleImage.insertIfAbsent({
     key: cacheKey,
     unsplashId: photo.id,
     url: imageUrl,

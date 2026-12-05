@@ -3,7 +3,7 @@ import { withRateLimit } from "@/lib/ratelimit/withRateLimit";
 import * as marketSummary from "@/lib/db/queries/marketWrap";
 
 async function handler() {
-  const latest = await marketSummary.getLatest();
+  const latest = marketSummary.getLatest();
   if (!latest) {
     return NextResponse.json({ error: "No market summary available yet" }, { status: 404 });
   }

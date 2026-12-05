@@ -6,7 +6,7 @@ export function listForUser(userId: string) {
   return db.query.watchlistItem.findMany({
     where: eq(watchlistItem.userId, userId),
     orderBy: desc(watchlistItem.addedAt),
-  });
+  }).sync();
 }
 
 export function countForUser(userId: string): number {

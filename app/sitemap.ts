@@ -63,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let generatedAtBySlug = new Map<string, string>();
   try {
-    const rows = await sentimentPageCache.listSlugsAndGeneratedAt();
+    const rows = sentimentPageCache.listSlugsAndGeneratedAt();
     generatedAtBySlug = new Map(rows.map((row) => [row.slug, row.generatedAt]));
   } catch {
     // DB not ready yet (e.g. very first build) — falls back to `now` below
@@ -91,7 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   let marketSummaryRoutes: MetadataRoute.Sitemap = [];
   try {
-    const archive = await marketSummary.listArchive(60);
+    const archive = marketSummary.listArchive(60);
     marketSummaryRoutes = archive.map((entry) => ({
       url: `${baseUrl}/market-summary/${entry.slug}`,
       changeFrequency: "never",

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function StockMarketTodayPage() {
-  const latest = await marketSummary.getLatest();
+  const latest = marketSummary.getLatest();
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
