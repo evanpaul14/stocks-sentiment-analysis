@@ -79,7 +79,15 @@ export function useWatchlist() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ symbol: entry.symbol, companyName: entry.companyName }),
-        }).catch(() => {});
+        })
+          .then((res) => {
+            // Rejected (e.g. watchlist full, rate-limited): undo the optimistic add so
+            // the UI doesn't show a stock the account doesn't actually hold.
+            if (!res.ok) {
+              setServerEntries((prev) => (prev ?? []).filter((e) => e.symbol !== entry.symbol));
+            }
+          })
+          .catch(() => {});
       } else {
         addToWatchlist(entry);
       }

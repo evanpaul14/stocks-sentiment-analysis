@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq } from "drizzle-orm";
 import { db } from "../client";
 import { watchlistItem } from "../schema";
 
@@ -7,6 +7,16 @@ export function listForUser(userId: string) {
     where: eq(watchlistItem.userId, userId),
     orderBy: desc(watchlistItem.addedAt),
   });
+}
+
+export function countForUser(userId: string): number {
+  return (
+    db
+      .select({ n: count() })
+      .from(watchlistItem)
+      .where(eq(watchlistItem.userId, userId))
+      .get()?.n ?? 0
+  );
 }
 
 export function add(userId: string, symbol: string, companyName: string) {
@@ -33,12 +43,16 @@ export interface LocalWatchlistEntry {
   companyName: string;
 }
 
-/** Idempotent bulk upsert used for the one-time localStorage->account merge on login. */
+/** Idempotent bulk upsert used for the one-time localStorage->account merge on login.
+ * Stops adding once the account holds `maxItems` rows. */
 export function mergeFromLocal(
   userId: string,
-  entries: LocalWatchlistEntry[]
+  entries: LocalWatchlistEntry[],
+  maxItems: number
 ) {
+  let total = countForUser(userId);
   for (const entry of entries) {
-    add(userId, entry.symbol, entry.companyName);
+    if (total >= maxItems) break;
+    total += add(userId, entry.symbol, entry.companyName).changes;
   }
 }
