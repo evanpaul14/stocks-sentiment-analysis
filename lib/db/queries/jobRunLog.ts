@@ -13,3 +13,10 @@ export function tryClaim(jobName: string, runDate: string): boolean {
     .run(jobName, runDate);
   return result.changes > 0;
 }
+
+/** Gives up a claim (e.g. after the job failed) so a later run can retry the same date. */
+export function releaseClaim(jobName: string, runDate: string): void {
+  sqlite
+    .prepare("DELETE FROM job_run_log WHERE job_name = ? AND run_date = ?")
+    .run(jobName, runDate);
+}
