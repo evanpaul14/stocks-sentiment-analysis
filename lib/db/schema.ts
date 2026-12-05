@@ -100,7 +100,8 @@ export const sentimentPageCache = sqliteTable("sentiment_page_cache", {
   ticker: text("ticker").notNull(),
   sectionsJson: text("sections_json").notNull(),
   priceJson: text("price_json"),
-  sentimentJson: text("sentiment_json"),
+  /** Weekly snapshot (IndexWeeklySnapshot JSON) for index recap pages; null for stocks. */
+  indexWeeklyJson: text("index_weekly_json"),
   generatedAt: text("generated_at")
     .notNull()
     .default(sql`(current_timestamp)`),

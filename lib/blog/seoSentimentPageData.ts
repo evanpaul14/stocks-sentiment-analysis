@@ -124,9 +124,8 @@ async function generateFresh(
     ticker: company.ticker,
     sectionsJson: JSON.stringify(sections),
     priceJson: JSON.stringify(overlay),
-    // Repurposes the otherwise-unused sentimentJson column to persist the index weekly
-    // snapshot, so a cache hit doesn't need to re-fetch it.
-    sentimentJson: indexWeekly ? JSON.stringify(indexWeekly) : null,
+    // Persisted so a cache hit doesn't need to re-fetch the index snapshot.
+    indexWeeklyJson: indexWeekly ? JSON.stringify(indexWeekly) : null,
     expiresAt,
     // Preserve the old generatedAt when reusing stale content so dateModified keeps
     // reflecting the last time the copy actually changed, not the last retry attempt.
@@ -188,7 +187,7 @@ export const getSeoSentimentPageData = cache(async function getSeoSentimentPageD
       company,
       sections: JSON.parse(cached.sectionsJson),
       overlay: cached.priceJson ? JSON.parse(cached.priceJson) : [],
-      indexWeekly: cached.sentimentJson ? JSON.parse(cached.sentimentJson) : null,
+      indexWeekly: cached.indexWeeklyJson ? JSON.parse(cached.indexWeeklyJson) : null,
       heroImageUrl: hero?.imageUrl ?? null,
       related: relatedCompanies(company),
       generatedAt: cached.generatedAt,

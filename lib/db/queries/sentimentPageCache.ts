@@ -7,7 +7,7 @@ export interface SentimentPageCacheRecord {
   ticker: string;
   sectionsJson: string;
   priceJson: string | null;
-  sentimentJson: string | null;
+  indexWeeklyJson: string | null;
   expiresAt: string;
   /** Set when re-persisting reused stale content (no genuine regeneration happened) so
    * `dateModified`-facing metadata keeps reflecting the last time content actually changed,
@@ -44,7 +44,7 @@ export function upsert(record: SentimentPageCacheRecord) {
         ticker: record.ticker,
         sectionsJson: record.sectionsJson,
         priceJson: record.priceJson,
-        sentimentJson: record.sentimentJson,
+        indexWeeklyJson: record.indexWeeklyJson,
         expiresAt: record.expiresAt,
         generatedAt,
         // firstGeneratedAt intentionally omitted — it's set once on insert

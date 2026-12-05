@@ -326,7 +326,9 @@ function migrateSentimentPageCache(oldDb: Database.Database, apply: boolean) {
           prediction: row.prediction_text ?? "",
         }),
         priceJson: row.price_data_json,
-        sentimentJson: row.sentiment_data_json,
+        // The old sentiment_data_json has no equivalent: this column only holds index
+        // weekly snapshots, which the app regenerates on the next cache refresh.
+        indexWeeklyJson: null,
         generatedAt: row.generated_at,
         expiresAt: row.expires_at,
       })
@@ -340,7 +342,7 @@ function migrateSentimentPageCache(oldDb: Database.Database, apply: boolean) {
             prediction: row.prediction_text ?? "",
           }),
           priceJson: row.price_data_json,
-          sentimentJson: row.sentiment_data_json,
+          indexWeeklyJson: null,
           generatedAt: row.generated_at,
           expiresAt: row.expires_at,
         },
