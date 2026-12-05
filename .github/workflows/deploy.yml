@@ -34,6 +34,9 @@ jobs:
       - if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: npm ci
 
+      # Fail fast: a red test stops the run before the prod install, build and deploy.
+      - run: npm test
+
       # A second, prod-only node_modules built alongside the dev one, so
       # packaging can restore it directly instead of running `npm prune
       # --omit=dev` on the full tree every run. Pruning has to individually
