@@ -19,6 +19,7 @@ import { JsonLd } from "@/lib/seo/JsonLd";
 import { articleJsonLd, breadcrumbListJsonLd, faqPageJsonLd } from "@/lib/seo/structuredData";
 import { EmailSubscribeForm } from "@/components/marketSummary/EmailSubscribeForm";
 import { buttonVariants } from "@/components/ui/button";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 const SentimentPriceOverlayChart = dynamic(() =>
   import("@/components/blog/SentimentPriceOverlayChart").then(
@@ -150,16 +151,16 @@ function BlogPostView({ slug }: { slug: string }) {
           headline: post.frontmatter.title,
           description: post.frontmatter.description,
           datePublished: post.frontmatter.publishedAt,
-          url: `${process.env.SITE_BASE_URL ?? ""}/blog/${slug}`,
+          url: `${siteBaseUrl()}/blog/${slug}`,
           author: post.frontmatter.author,
           image: post.frontmatter.image,
         })}
       />
       <JsonLd
         data={breadcrumbListJsonLd([
-          { name: "Home", url: `${process.env.SITE_BASE_URL ?? ""}/` },
-          { name: "Blog", url: `${process.env.SITE_BASE_URL ?? ""}/blog` },
-          { name: post.frontmatter.title, url: `${process.env.SITE_BASE_URL ?? ""}/blog/${slug}` },
+          { name: "Home", url: `${siteBaseUrl()}/` },
+          { name: "Blog", url: `${siteBaseUrl()}/blog` },
+          { name: post.frontmatter.title, url: `${siteBaseUrl()}/blog/${slug}` },
         ])}
       />
       <article>
@@ -208,7 +209,7 @@ function SeoSentimentPageView({
   data: NonNullable<Awaited<ReturnType<typeof getSeoSentimentPageData>>>;
 }) {
   const { company, sections, overlay, related } = data;
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
   const slug = companySlug(company.companyName);
 
   return (
@@ -342,7 +343,7 @@ function IndexWeeklyRecapView({
   indexWeekly: IndexWeeklySnapshot;
 }) {
   const { company, sections, overlay, related } = data;
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
   const slug = companySlug(company.companyName);
   const title = `${company.companyName} Performance This Week — Week of ${indexWeekly.weekOfLabel}`;
   const isWeekUp = (indexWeekly.weekChangePercent ?? 0) >= 0;

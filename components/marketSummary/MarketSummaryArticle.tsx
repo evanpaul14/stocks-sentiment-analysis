@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { articleJsonLd, breadcrumbListJsonLd, faqPageJsonLd } from "@/lib/seo/structuredData";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 interface IndexSnapshot {
   symbol: string;
@@ -52,7 +53,7 @@ export function MarketSummaryArticle({
       }, a change of ${index.changePercent >= 0 ? "+" : ""}${index.changePercent.toFixed(2)}% for the day.`,
     }));
 
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
 
   return (
     <article>

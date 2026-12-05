@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { getAllBlogSlugs } from "@/lib/blog/posts";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const baseUrl = process.env.SITE_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = siteBaseUrl();
   const editorialSlugs = getAllBlogSlugs();
 
   const editorialLinks = editorialSlugs

@@ -23,6 +23,7 @@ import { getClientIp } from "@/lib/ratelimit/withRateLimit";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { breadcrumbListJsonLd } from "@/lib/seo/structuredData";
 import { companySlug, findSeoCompanyByTicker } from "@/lib/utils/tickers";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 const PriceChart = dynamic(
   () => import("@/components/stock/PriceChart").then((m) => m.PriceChart),
@@ -117,7 +118,7 @@ export default async function StockPage({ params }: StockPageProps) {
   const verdict = computeSentimentVerdict(articleSentiments);
   const seoCompany = findSeoCompanyByTicker(stockInfo.symbol);
 
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10">

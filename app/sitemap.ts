@@ -5,11 +5,12 @@ import { SEO_SENTIMENT_COMPANIES } from "@/lib/utils/tickers";
 import { toIsoDateTime } from "@/lib/utils/dates";
 import * as marketSummary from "@/lib/db/queries/marketWrap";
 import * as sentimentPageCache from "@/lib/db/queries/sentimentPageCache";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.SITE_BASE_URL ?? "http://localhost:3000";
+  const baseUrl = siteBaseUrl();
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [

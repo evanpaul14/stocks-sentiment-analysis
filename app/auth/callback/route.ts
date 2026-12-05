@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 export const dynamic = "force-dynamic";
 
@@ -30,10 +31,10 @@ export async function GET(request: NextRequest) {
   // Built from SITE_BASE_URL, not request.url — behind the Caddy reverse
   // proxy, request.url reflects the internal localhost origin Node is
   // bound to, not the public domain.
-  const destination = new URL(next, process.env.SITE_BASE_URL ?? "http://localhost:3000");
+  const destination = new URL(next, siteBaseUrl());
 
   if (!code) {
-    const failure = new URL("/login", process.env.SITE_BASE_URL ?? "http://localhost:3000");
+    const failure = new URL("/login", siteBaseUrl());
     failure.searchParams.set("error", "auth_callback_failed");
     return NextResponse.redirect(failure);
   }
@@ -44,7 +45,7 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     console.error("[auth/callback] exchangeCodeForSession failed", error);
-    const failure = new URL("/login", process.env.SITE_BASE_URL ?? "http://localhost:3000");
+    const failure = new URL("/login", siteBaseUrl());
     failure.searchParams.set("error", "auth_callback_failed");
     return NextResponse.redirect(failure);
   }

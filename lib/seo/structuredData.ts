@@ -1,4 +1,4 @@
-const baseUrl = () => process.env.SITE_BASE_URL ?? "http://localhost:3000";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 export function organizationJsonLd() {
   return {
@@ -6,7 +6,7 @@ export function organizationJsonLd() {
     "@type": "Organization",
     name: "Stock Sentiment",
     alternateName: "StockSentimentApp",
-    url: baseUrl(),
+    url: siteBaseUrl(),
   };
 }
 
@@ -16,10 +16,10 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     name: "Stock Sentiment",
     alternateName: "StockSentimentApp",
-    url: baseUrl(),
+    url: siteBaseUrl(),
     potentialAction: {
       "@type": "SearchAction",
-      target: `${baseUrl()}/stock/{search_term_string}`,
+      target: `${siteBaseUrl()}/stock/{search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -68,6 +68,6 @@ export function articleJsonLd(options: {
     dateModified: options.dateModified ?? options.datePublished,
     url: options.url,
     author: { "@type": "Organization", name: options.author ?? "Stock Sentiment Team" },
-    image: options.image ?? `${baseUrl()}/logo-icon-512.png`,
+    image: options.image ?? `${siteBaseUrl()}/logo-icon-512.png`,
   };
 }

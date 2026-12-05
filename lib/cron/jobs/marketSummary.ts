@@ -13,6 +13,7 @@ import * as marketSummary from "@/lib/db/queries/marketWrap";
 import * as sendLog from "@/lib/db/queries/marketWrapSendLog";
 import { buildMarketSummaryEmailHtml } from "@/lib/email/marketSummaryEmail";
 import { envNumber } from "@/lib/utils/env";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 const MARKET_SUMMARY_MAX_HEADLINES = envNumber("MARKET_SUMMARY_MAX_HEADLINES", 8);
 
@@ -68,7 +69,7 @@ export async function generateAndPersistMarketSummary(dateKey: string) {
     imagePhotographerProfileUrl: image?.photographerProfileUrl ?? null,
   });
 
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
   await pingIndexNow([
     `${baseUrl}/market-summary/${record.slug}`,
     `${baseUrl}/market-summary/stock-market-today`,

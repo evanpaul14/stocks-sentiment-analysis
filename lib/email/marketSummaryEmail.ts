@@ -1,5 +1,6 @@
 import { escapeHtml } from "@/lib/utils/html";
 import type { IndexSnapshot } from "@/lib/integrations/yahoo/indices";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 export interface MarketSummaryEmailInput {
   title: string;
@@ -62,7 +63,7 @@ function headingFromTitle(title: string): string {
 }
 
 export function buildMarketSummaryEmailHtml(input: MarketSummaryEmailInput): string {
-  const baseUrl = process.env.SITE_BASE_URL ?? "";
+  const baseUrl = siteBaseUrl();
   const pageUrl = `${baseUrl}/market-summary/${encodeURIComponent(input.slug)}`;
   const heading = headingFromTitle(input.title);
   const indexes = parseIndexes(input.indexSnapshotJson);

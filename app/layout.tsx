@@ -6,6 +6,7 @@ import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structuredData";
 import "./globals.css";
+import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
 const fontDisplay = Fraunces({
   variable: "--font-display",
@@ -18,7 +19,7 @@ const fontBody = Hanken_Grotesk({
   subsets: ["latin"],
 });
 
-const baseUrl = process.env.SITE_BASE_URL ?? "http://localhost:3000";
+const baseUrl = siteBaseUrl();
 const defaultTitle = "Stock Sentiment — Real-Time Prices & AI News Sentiment";
 const defaultDescription =
   "Real-time stock prices, historical charts, and AI-powered news sentiment analysis for any public company.";
