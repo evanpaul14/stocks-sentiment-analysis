@@ -11,6 +11,15 @@ export function toIsoDateTime(raw: string): string {
   return `${raw.replace(" ", "T")}Z`;
 }
 
+/** Long display date for bylines and "Last updated" lines, e.g. "September 9, 2026". */
+export function formatLongDate(value: string | Date): string {
+  return new Date(value).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
 /** Today's civil date in America/New_York, as "YYYY-MM-DD". */
 export function todayInEastern(now: Date = new Date()): string {
   const formatter = new Intl.DateTimeFormat("en-CA", {

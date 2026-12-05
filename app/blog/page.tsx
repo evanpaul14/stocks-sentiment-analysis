@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllBlogPosts } from "@/lib/blog/posts";
 import { SEO_SENTIMENT_COMPANIES, companySlug, displayTicker } from "@/lib/utils/tickers";
+import { formatLongDate } from "@/lib/utils/dates";
 
 export const metadata: Metadata = {
   title: "Blog — Stock Sentiment",
@@ -47,11 +48,7 @@ export default function BlogIndexPage() {
                   {post.frontmatter.description}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  {new Date(post.frontmatter.publishedAt).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
+                  {formatLongDate(post.frontmatter.publishedAt)}
                   {" · "}
                   {post.frontmatter.author}
                 </p>

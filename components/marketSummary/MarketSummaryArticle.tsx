@@ -2,6 +2,7 @@ import Image from "next/image";
 import { JsonLd } from "@/lib/seo/JsonLd";
 import { articleJsonLd, breadcrumbListJsonLd, faqPageJsonLd } from "@/lib/seo/structuredData";
 import { siteBaseUrl } from "@/lib/seo/siteUrl";
+import { formatLongDate } from "@/lib/utils/dates";
 
 interface IndexSnapshot {
   symbol: string;
@@ -38,11 +39,7 @@ export function MarketSummaryArticle({
     indexes = [];
   }
 
-  const dateLabel = new Date(createdAt).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const dateLabel = formatLongDate(createdAt);
 
   const faqItems = indexes
     .filter((index): index is IndexSnapshot & { changePercent: number } => index.changePercent != null)
