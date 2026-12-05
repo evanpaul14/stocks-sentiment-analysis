@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { withRateLimit } from "@/lib/ratelimit/withRateLimit";
-import { classifySentiment, ModelOverloadedError } from "@/lib/integrations/sentiment/classify";
+import { ModelOverloadedError } from "@/lib/integrations/sentiment/classify";
+import { classifyAndPersist } from "@/lib/sentiment/classifyAndPersist";
 import * as sentimentHistory from "@/lib/db/queries/sentimentHistory";
 import { getNewsArticles } from "@/lib/integrations/news";
 import { getStockInfo } from "@/lib/integrations/yahoo/quote";
@@ -38,24 +39,15 @@ async function handler(request: NextRequest) {
     }
 
     const { companyName } = await getStockInfo(ticker);
-    const sentiment = await classifySentiment(companyName, article.title, article.description ?? "");
-
-    const row = await sentimentHistory.insert({
-      ticker,
-      articleTitle: article.title,
-      articleLink: article.link,
-      articleSource: article.source ?? null,
-      articlePublishedAt: article.publishedAt ?? null,
-      sentiment,
-    });
-
-    // A concurrent request may have inserted this (ticker, link) first; serve
-    // its result instead of erroring, since classification still succeeded.
-    return NextResponse.json({ sentiment: row?.sentiment ?? sentiment, cached: false });
-  } catch (error) {
-    if (error instanceof ModelOverloadedError) {
+    const [result] = await classifyAndPersist(ticker, companyName, [article]);
+    if (result.sentiment) {
+      return NextResponse.json({ sentiment: result.sentiment, cached: result.cached });
+    }
+    if (result.error instanceof ModelOverloadedError) {
       return NextResponse.json({ error: "MODEL_OVERLOADED" }, { status: 503 });
     }
+    return NextResponse.json({ error: "Sentiment analysis failed" }, { status: 502 });
+  } catch (error) {
     console.error("[api/sentiment] classification failed", error);
     return NextResponse.json({ error: "Sentiment analysis failed" }, { status: 502 });
   }
