@@ -57,7 +57,7 @@ function fallbackMarketSummaryText(
   return `Markets wrap for ${dateLabel}. ${indexLines}.${headlinePart}`;
 }
 
-/** LLM-generated market summary, falling back to a templated summary if LLM7 is unavailable. */
+/** LLM-generated market summary, falling back to a templated summary if no LLM provider answers. */
 export async function generateMarketSummaryText(
   dateLabel: string,
   indexes: IndexSnapshot[],

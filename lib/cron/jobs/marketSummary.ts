@@ -1,7 +1,7 @@
 import { isNyseTradingDay } from "@/lib/integrations/nyseCalendar";
 import { getMarketIndexSnapshots, type IndexSnapshot } from "@/lib/integrations/yahoo/indices";
 import { getMarketNewsDigest } from "@/lib/integrations/news";
-import { generateMarketSummaryText } from "@/lib/integrations/llm7/marketSummaryText";
+import { generateMarketSummaryText } from "@/lib/integrations/llm/marketSummaryText";
 import { getOrFetchUnsplashImage, hashCacheKey } from "@/lib/integrations/unsplash";
 import { pingIndexNow } from "@/lib/integrations/indexnow";
 import {

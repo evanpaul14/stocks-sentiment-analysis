@@ -52,7 +52,7 @@ function fallbackSummary(
   return `${base} Related headlines: ${titles}.`;
 }
 
-async function summarizeWithLlm7(
+async function summarizeMoveWithLlm(
   symbol: string,
   companyName: string,
   changePercent: number,
@@ -114,7 +114,7 @@ export async function buildMovementInsight(
   return insightCache.getOrCompute(symbol.toUpperCase(), async () => {
     const { headlines, source } = await getCatalystHeadlines(symbol);
 
-    const llmSummary = await summarizeWithLlm7(symbol, companyName, changePercent, headlines);
+    const llmSummary = await summarizeMoveWithLlm(symbol, companyName, changePercent, headlines);
     const summary = llmSummary ?? fallbackSummary(companyName, changePercent, headlines);
 
     return { summary, source };

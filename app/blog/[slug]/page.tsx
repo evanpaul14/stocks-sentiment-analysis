@@ -15,7 +15,7 @@ import {
   type IndexWeeklySnapshot,
   type SeoSentimentPageData,
 } from "@/lib/blog/seoSentimentPageData";
-import { buildDataPoints, type SeoDataPoints } from "@/lib/integrations/llm7/seoSentimentPage";
+import { buildDataPoints, type SeoDataPoints } from "@/lib/integrations/llm/seoSentimentPage";
 import {
   companySlug,
   displayTicker,

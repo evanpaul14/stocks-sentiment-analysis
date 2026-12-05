@@ -1,9 +1,9 @@
-import { llm7Client, llm7Model } from "./client";
+import { llm7Client, llm7Model } from "./llm7Client";
 import { envNumber } from "@/lib/utils/env";
 import { cloudflareAiEnabled, runCloudflareChat } from "@/lib/integrations/cloudflareAi";
 
+/** Default for both normal and `long` generations; CLOUDFLARE_LONG_TEXT_MODEL can split them. */
 const DEFAULT_CLOUDFLARE_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
-const DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_CLOUDFLARE_TEXT_TIMEOUT_SECONDS = 30;
 const DEFAULT_LLM7_TIMEOUT_SECONDS = 20;
 const DEFAULT_GOOGLE_TEXT_MODEL = "gemma-4-26b-a4b-it";
@@ -20,7 +20,7 @@ export interface GenerateTextOptions {
   maxTokens: number;
   /** Used in log lines, e.g. "movement insight for AAPL". */
   label: string;
-  /** Longer outputs use the larger Cloudflare fallback model. */
+  /** Longer outputs use CLOUDFLARE_LONG_TEXT_MODEL when it is set. */
   long?: boolean;
   /**
    * How long to wait on LLM7 before failing over to Cloudflare. Latency-sensitive
@@ -66,7 +66,7 @@ async function generateWithCloudflare(opts: GenerateTextOptions): Promise<string
   return runCloudflareChat({
     label: opts.label,
     model: opts.long
-      ? (process.env.CLOUDFLARE_LONG_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL)
+      ? (process.env.CLOUDFLARE_LONG_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_TEXT_MODEL)
       : (process.env.CLOUDFLARE_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_TEXT_MODEL),
     timeoutMs:
       opts.cloudflareTimeoutMs ??

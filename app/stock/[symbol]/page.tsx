@@ -6,7 +6,7 @@ import { notFound, permanentRedirect, redirect } from "next/navigation";
 import { getStockPageData } from "@/lib/stock/getStockPageData";
 import { computeSentimentVerdict, getArticleSentiments } from "@/lib/stock/getArticleSentiments";
 import { SentimentVerdictBadge } from "@/components/stock/SentimentVerdictBadge";
-import { peekMovementInsight } from "@/lib/integrations/llm7/movementInsight";
+import { peekMovementInsight } from "@/lib/integrations/llm/movementInsight";
 import { SymbolNotFoundError } from "@/lib/integrations/yahoo/search";
 import { CompanyLogo } from "@/components/stock/CompanyLogo";
 import { LivePrice } from "@/components/stock/LivePrice";

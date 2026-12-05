@@ -5,7 +5,7 @@ import {
   generateIndexWeeklyRecapSections,
   generateSeoPageSections,
   type SeoPageSections,
-} from "@/lib/integrations/llm7/seoSentimentPage";
+} from "@/lib/integrations/llm/seoSentimentPage";
 import { getMarketIndexSnapshots } from "@/lib/integrations/yahoo/indices";
 import { getOrFetchUnsplashImage, hashCacheKey } from "@/lib/integrations/unsplash";
 import { formatWeekOfLabel } from "@/lib/utils/dates";
@@ -21,15 +21,15 @@ import {
 const CACHE_TTL_MS = 24 * 60 * 60_000; // 24h — programmatic pages don't need to be minute-fresh
 const CACHE_JITTER_MS = 6 * 60 * 60_000; // spread expiries over a 6h window
 // Used instead of the full TTL when a regeneration attempt reused stale content (blocked by
-// the llm7 rate limit or a failed/thin response) — retry again soon rather than waiting a
-// full day to get real content back, while the rate limit still caps how often llm7 is hit.
+// the LLM rate limit or a failed/thin response) — retry again soon rather than waiting a
+// full day to get real content back, while the rate limit still caps how often the LLM is hit.
 const RETRY_TTL_MS = 15 * 60_000;
 
 type CachedRow = NonNullable<Awaited<ReturnType<typeof sentimentPageCache.getBySlug>>>;
 
 /** Deterministic per-slug offset so the growing company list doesn't all expire in the same
  * instant — a same-minute burst of cache misses (e.g. after a sitemap re-crawl) would blow
- * through the shared llm7-seo-sentiment rate limit and dump extra pages onto fallback text. */
+ * through the shared llm-seo-sentiment rate limit and dump extra pages onto fallback text. */
 function jitterForSlug(slug: string): number {
   let hash = 0;
   for (let i = 0; i < slug.length; i++) {
@@ -149,7 +149,7 @@ async function generateFresh(
 // below only dedupes calls within a single request's render (generateMetadata +
 // the page component); it can't stop two *different* requests (e.g. two
 // visitors, or a crawler + a visitor) from both missing the DB cache and both
-// firing `generateFresh` — which hits the paid llm7 API — at the same time.
+// firing `generateFresh` — which hits the LLM providers — at the same time.
 const inFlightGenerations = new Map<string, Promise<SeoSentimentPageData>>();
 
 function generateFreshDeduped(company: SeoSentimentCompany, slug: string, staleCached: CachedRow | null) {
@@ -167,7 +167,7 @@ function generateFreshDeduped(company: SeoSentimentCompany, slug: string, staleC
  * Loads (or regenerates, TTL-refreshed) a programmatic SEO sentiment page's data.
  * Wrapped in React's `cache()` so `generateMetadata` and the page component — which both
  * call this for the same request — share one in-flight call instead of each triggering their
- * own `generateFresh`, which was double-hitting the llm7 API per page load on a cache miss.
+ * own `generateFresh`, which was double-hitting the LLM per page load on a cache miss.
  */
 export const getSeoSentimentPageData = cache(async function getSeoSentimentPageData(
   slug: string

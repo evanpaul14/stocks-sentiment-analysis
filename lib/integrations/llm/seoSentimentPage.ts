@@ -3,11 +3,11 @@ import { getLimiter } from "@/lib/ratelimit/tokenBucket";
 import type { SentimentPricePoint } from "@/lib/sentiment/sentimentPriceOverlay";
 
 // A 1-token bucket refilling once per 10 minutes enforces a hard minimum gap between
-// llm7 SEO generation calls (not just a burst cap) — with 23+ companies now sharing this
+// LLM SEO generation calls (not just a burst cap) — with 23+ companies now sharing this
 // gate, cache-miss clusters (e.g. a sitemap re-crawl) would otherwise fire several calls
 // within seconds of each other. Anything arriving before the 10 minutes are up falls back
 // to the data-point-driven template instead of waiting, same as any other rate-limit miss.
-const seoGenerationLimiter = getLimiter("llm7-seo-sentiment", 1, 10 * 60_000);
+const seoGenerationLimiter = getLimiter("llm-seo-sentiment", 1, 10 * 60_000);
 
 export interface SeoPageSections {
   intro: string;
@@ -155,7 +155,7 @@ const MIN_ACCEPTABLE_WORDS = 220;
 export interface GeneratedSections {
   sections: SeoPageSections;
   /** False whenever `sections` is reused stale content or the generic template rather than
-   * a genuine new llm7 response — callers use this to decide whether to extend the cache's
+   * a genuine new LLM response — callers use this to decide whether to extend the cache's
    * full 24h TTL or retry again soon. */
   isFreshGeneration: boolean;
 }
@@ -179,7 +179,7 @@ export async function generateSeoPageSections(
   if (!llmAvailable()) return fallback();
   if (!seoGenerationLimiter.consume("global")) {
     console.warn(
-      `[llm7] SEO sentiment generation rate-limited, using ${staleSections ? "stale cache" : "fallback"} for ${ticker}`
+      `[llm] SEO sentiment generation rate-limited, using ${staleSections ? "stale cache" : "fallback"} for ${ticker}`
     );
     return fallback();
   }
@@ -219,7 +219,7 @@ Respond with ONLY the JSON object, no markdown fences.`;
 
   if (wordCount(sections) < MIN_ACCEPTABLE_WORDS) {
     console.warn(
-      `[llm7] SEO sentiment page for ${ticker} came back too thin (${wordCount(sections)} words), using ${staleSections ? "stale cache" : "fallback"}`
+      `[llm] SEO sentiment page for ${ticker} came back too thin (${wordCount(sections)} words), using ${staleSections ? "stale cache" : "fallback"}`
     );
     return fallback();
   }
@@ -263,7 +263,7 @@ export async function generateIndexWeeklyRecapSections(
   if (!llmAvailable()) return fallback();
   if (!seoGenerationLimiter.consume("global")) {
     console.warn(
-      `[llm7] Index weekly recap generation rate-limited, using ${staleSections ? "stale cache" : "fallback"} for ${input.ticker}`
+      `[llm] Index weekly recap generation rate-limited, using ${staleSections ? "stale cache" : "fallback"} for ${input.ticker}`
     );
     return fallback();
   }

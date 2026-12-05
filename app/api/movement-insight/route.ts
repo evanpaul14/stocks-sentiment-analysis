@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { withRateLimit } from "@/lib/ratelimit/withRateLimit";
-import { buildMovementInsight } from "@/lib/integrations/llm7/movementInsight";
+import { buildMovementInsight } from "@/lib/integrations/llm/movementInsight";
 import { getStockInfo } from "@/lib/integrations/yahoo/quote";
 import { isPlausibleSymbol } from "@/lib/utils/tickers";
 
