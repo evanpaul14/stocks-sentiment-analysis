@@ -24,5 +24,5 @@ async function handler(
 
 export const DELETE = withRateLimit(
   { routeName: "watchlist-write", limit: 60, windowMs: 60_000 },
-  handler as (request: NextRequest, context: unknown) => Promise<Response>
+  handler
 );

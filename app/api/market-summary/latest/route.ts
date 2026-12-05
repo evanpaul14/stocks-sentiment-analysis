@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { withRateLimit } from "@/lib/ratelimit/withRateLimit";
 import * as marketSummary from "@/lib/db/queries/marketWrap";
 
@@ -12,5 +12,5 @@ async function handler() {
 
 export const GET = withRateLimit(
   { routeName: "market-summary-latest", limit: 60, windowMs: 60_000 },
-  handler as (request: NextRequest, context: unknown) => Promise<Response>
+  handler
 );
