@@ -1,6 +1,6 @@
 import { classifyWithCloudflare } from "./cloudflare";
 import { classifyWithGeminiDecision } from "./geminiDecision";
-import { classifyBatchWithJev, classifyWithJev } from "./jev";
+import { classifyBatchWithJev } from "./jev";
 import type { SentimentLabel } from "./promptTemplates";
 
 export type { SentimentLabel };
@@ -12,22 +12,7 @@ export class ModelOverloadedError extends Error {
   }
 }
 
-/** Jev primary, Gemini Decision 1 backup, Cloudflare Gemma as the last resort. */
-export async function classifySentiment(
-  companyName: string,
-  articleTitle: string,
-  articleDescription: string
-): Promise<SentimentLabel> {
-  const jevResult = await classifyWithJev(
-    companyName,
-    articleTitle,
-    articleDescription
-  );
-  if (jevResult) return jevResult;
-
-  return classifyWithFallbacks(companyName, articleTitle, articleDescription);
-}
-
+/** Per-article fallbacks after Jev: Gemini Decision 1, then Cloudflare Gemma as the last resort. */
 async function classifyWithFallbacks(
   companyName: string,
   articleTitle: string,
@@ -59,9 +44,9 @@ export interface ArticleToClassify {
 /**
  * Classifies many articles about one company. Jev handles them in a single
  * batched request; any article Jev didn't answer (or all of them, if the batch
- * failed) goes through the existing per-article Gemini Decision -> Cloudflare fallbacks,
+ * failed) goes through the per-article Gemini Decision -> Cloudflare fallbacks,
  * one request each, without retrying Jev. Results are settled per article so one
- * failed fallback doesn't lose the rest.
+ * failed fallback doesn't lose the rest; a rejection is a ModelOverloadedError.
  */
 export async function classifySentimentBatch(
   companyName: string,

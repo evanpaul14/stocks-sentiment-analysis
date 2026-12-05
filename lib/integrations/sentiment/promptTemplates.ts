@@ -16,6 +16,22 @@ export type SentimentLabel = "positive" | "negative" | "neutral";
 
 const LABELS: SentimentLabel[] = ["positive", "negative", "neutral"];
 
+/** Choice criteria for the structured classifiers (Jev, Gemini Decision), kept identical so
+ * the two are interchangeable. */
+export const SENTIMENT_CRITERIA: Record<SentimentLabel, string> = {
+  positive:
+    "Good news for the stock: beats, upgrades, growth, buy recommendations, milestones",
+  negative:
+    "Bad news for the stock: drops, downgrades, sell recommendations, warnings, misses",
+  neutral:
+    "Routine or factual with no clear price impact, such as insider or fund holding changes, or mixed signals",
+};
+
+/** Narrows a structured classifier's `choice` to a label; null for anything else. */
+export function toSentimentLabel(choice: unknown): SentimentLabel | null {
+  return LABELS.includes(choice as SentimentLabel) ? (choice as SentimentLabel) : null;
+}
+
 /**
  * Extracts a clean sentiment label from a raw LLM response — handles a
  * plain word, punctuation, a JSON-wrapped value, or free text containing

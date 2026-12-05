@@ -1,20 +1,10 @@
-import type { SentimentLabel } from "./promptTemplates";
-import { SlidingWindowRateLimiter } from "./rateLimiter";
 import { envNumber } from "@/lib/utils/env";
+import { SENTIMENT_CRITERIA, toSentimentLabel, type SentimentLabel } from "./promptTemplates";
+import { SlidingWindowRateLimiter } from "./rateLimiter";
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/decisions";
 const DEFAULT_MODEL = "gemini-decision-1";
 const DEFAULT_TIMEOUT_SECONDS = 3;
-
-// Same criteria as the Jev classifier so the two are interchangeable.
-const SENTIMENT_CRITERIA = {
-  positive:
-    "Good news for the stock: beats, upgrades, growth, buy recommendations, milestones",
-  negative:
-    "Bad news for the stock: drops, downgrades, sell recommendations, warnings, misses",
-  neutral:
-    "Routine or factual with no clear price impact, such as insider or fund holding changes, or mixed signals",
-};
 
 // Free tier allows 200 requests/minute.
 const rateLimiter = new SlidingWindowRateLimiter(
@@ -38,14 +28,7 @@ export async function classifyWithGeminiDecision(
 ): Promise<SentimentLabel | null> {
   if (!isEnabled()) return null;
 
-  const timeoutMs =
-    envNumber("GEMINI_DECISION_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) *
-    1000;
-
   await rateLimiter.waitForSlot();
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(ENDPOINT, {
@@ -67,7 +50,9 @@ export async function classifyWithGeminiDecision(
           },
         },
       }),
-      signal: controller.signal,
+      signal: AbortSignal.timeout(
+        envNumber("GEMINI_DECISION_TIMEOUT_SECONDS", DEFAULT_TIMEOUT_SECONDS) * 1000
+      ),
     });
 
     if (!response.ok) {
@@ -78,14 +63,9 @@ export async function classifyWithGeminiDecision(
     }
 
     const data = await response.json();
-    const choice = data?.answers?.sentiment?.choice;
-    return choice === "positive" || choice === "negative" || choice === "neutral"
-      ? choice
-      : null;
+    return toSentimentLabel(data?.answers?.sentiment?.choice);
   } catch (error) {
     console.warn("[gemini-decision] sentiment request errored, falling back to Cloudflare", error);
     return null;
-  } finally {
-    clearTimeout(timeout);
   }
 }

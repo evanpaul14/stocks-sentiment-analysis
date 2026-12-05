@@ -1,5 +1,6 @@
 import { llm7Client, llm7Model } from "./client";
 import { envNumber } from "@/lib/utils/env";
+import { cloudflareAiEnabled, runCloudflareChat } from "@/lib/integrations/cloudflareAi";
 
 const DEFAULT_CLOUDFLARE_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -52,66 +53,28 @@ function parseRetryAfterMs(error: unknown): number | null {
   return match ? Number(match[1]) * 1000 : null;
 }
 
-function cloudflareEnabled(): boolean {
-  return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
-}
-
 function googleEnabled(): boolean {
   return Boolean(process.env.GOOGLE_API_KEY);
 }
 
 /** True if at least one text-generation provider (LLM7, Cloudflare or Google) is configured. */
 export function llmAvailable(): boolean {
-  return Boolean(llm7Client) || cloudflareEnabled() || googleEnabled();
+  return Boolean(llm7Client) || cloudflareAiEnabled() || googleEnabled();
 }
 
 async function generateWithCloudflare(opts: GenerateTextOptions): Promise<string | null> {
-  const model = opts.long
-    ? (process.env.CLOUDFLARE_LONG_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL)
-    : (process.env.CLOUDFLARE_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_TEXT_MODEL);
-  const timeoutMs =
-    opts.cloudflareTimeoutMs ??
-    envNumber("CLOUDFLARE_TEXT_TIMEOUT_SECONDS", DEFAULT_CLOUDFLARE_TEXT_TIMEOUT_SECONDS) *
-      1000;
-  const url = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        messages: opts.messages,
-        temperature: opts.temperature,
-        max_tokens: opts.maxTokens,
-        // Gemma is a reasoning model: without this it spends max_tokens on
-        // reasoning_content and returns empty content. Ignored by non-reasoning models.
-        chat_template_kwargs: { enable_thinking: false },
-      }),
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      console.error(`[cloudflare] ${opts.label} failed with ${response.status}`);
-      return null;
-    }
-    const data = await response.json();
-    // Older models return result.response; newer ones use OpenAI-style choices.
-    const raw =
-      data?.result?.response ??
-      data?.result?.choices?.[0]?.message?.content ??
-      data?.result?.output ??
-      null;
-    return typeof raw === "string" && raw.trim() ? raw.trim() : null;
-  } catch (error) {
-    console.error(`[cloudflare] ${opts.label} errored`, error);
-    return null;
-  } finally {
-    clearTimeout(timeout);
-  }
+  return runCloudflareChat({
+    label: opts.label,
+    model: opts.long
+      ? (process.env.CLOUDFLARE_LONG_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_LONG_TEXT_MODEL)
+      : (process.env.CLOUDFLARE_TEXT_MODEL ?? DEFAULT_CLOUDFLARE_TEXT_MODEL),
+    timeoutMs:
+      opts.cloudflareTimeoutMs ??
+      envNumber("CLOUDFLARE_TEXT_TIMEOUT_SECONDS", DEFAULT_CLOUDFLARE_TEXT_TIMEOUT_SECONDS) * 1000,
+    messages: opts.messages,
+    temperature: opts.temperature,
+    maxTokens: opts.maxTokens,
+  });
 }
 
 /** Same Gemma 4 26B model as Cloudflare, served by Google AI Studio (Gemini API). */
@@ -126,8 +89,6 @@ async function generateWithGoogle(opts: GenerateTextOptions): Promise<string | n
   // system prompt is prepended to the user turn instead.
   const prompt = opts.messages.map((m) => m.content).join("\n\n");
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -145,7 +106,7 @@ async function generateWithGoogle(opts: GenerateTextOptions): Promise<string | n
           thinkingConfig: { thinkingLevel: "minimal" },
         },
       }),
-      signal: controller.signal,
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) {
       console.error(`[google] ${opts.label} failed with ${response.status}`);
@@ -166,8 +127,6 @@ async function generateWithGoogle(opts: GenerateTextOptions): Promise<string | n
   } catch (error) {
     console.error(`[google] ${opts.label} errored`, error);
     return null;
-  } finally {
-    clearTimeout(timeout);
   }
 }
 
@@ -213,7 +172,7 @@ async function generateWithLlm7(opts: GenerateTextOptions): Promise<string | nul
  * templated fallback.
  */
 export async function generateText(opts: GenerateTextOptions): Promise<string | null> {
-  const cloudflare = async () => (cloudflareEnabled() ? generateWithCloudflare(opts) : null);
+  const cloudflare = async () => (cloudflareAiEnabled() ? generateWithCloudflare(opts) : null);
   const google = async () => (googleEnabled() ? generateWithGoogle(opts) : null);
   const llm7 = () => generateWithLlm7(opts);
   const providers = opts.preferCloudflare ? [cloudflare, google, llm7] : [llm7, cloudflare, google];
