@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "knip": "knip",
     "db:migrate": "tsx lib/db/migrate-cli.ts"
   },
   "dependencies": {
@@ -43,8 +44,10 @@
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
+    "knip": "^5.88.1",
     "shadcn": "^4.19.0",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   },
   "overrides": {
