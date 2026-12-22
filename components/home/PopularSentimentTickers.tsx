@@ -9,12 +9,15 @@ interface PriceInfo {
   changePercent: number | null;
 }
 
+/** Time to scroll past one copy of SEO_SENTIMENT_COMPANIES. */
+const SECONDS_PER_SET = 28;
+
 export function PopularSentimentTickers() {
   const containerRef = useRef<HTMLDivElement>(null);
   const setRef = useRef<HTMLDivElement>(null);
   // Number of times SEO_SENTIMENT_COMPANIES is repeated to form one "half" of
   // the track. The track renders two of these halves back to back and loops
-  // by translateX(-50%), so each half must be at least as wide as the
+  // after scrolling by one half, so each half must be at least as wide as the
   // viewport or the loop shows a blank gap before it repeats.
   const [repeat, setRepeat] = useState(1);
   const [prices, setPrices] = useState<Record<string, PriceInfo>>({});
@@ -71,10 +74,50 @@ export function PopularSentimentTickers() {
     return () => observer.disconnect();
   }, [repeat]);
 
+  // Scrolled from requestAnimationFrame rather than a CSS animation on purpose:
+  // a CSS transform animation promotes the whole (many-thousand-px-wide) track
+  // to its own compositor layer, and iOS Safari fails to paint that layer's
+  // offscreen tiles as they scroll in, leaving the strip mostly blank. A plain
+  // 2D transform set per frame only paints the visible part. Don't add
+  // will-change/translate3d here, which would bring the giant layer back.
+  useEffect(() => {
+    const track = setRef.current;
+    if (!track) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Touch browsers leave :hover stuck on after a tap, so only honor real hover.
+    const canHover = window.matchMedia("(hover: hover)");
+    let offset = 0;
+    let lastTime: number | null = null;
+    let frame = 0;
+
+    const tick = (time: number) => {
+      // Capped so returning from a background tab doesn't jump the strip.
+      const elapsedSeconds = lastTime === null ? 0 : Math.min(time - lastTime, 100) / 1000;
+      lastTime = time;
+
+      if (reducedMotion.matches || track.matches(":focus-within")) {
+        // Stop outright (not just pause) so a focused link sits still and can
+        // be scrolled into view by the overflow container.
+        offset = 0;
+        track.style.transform = "";
+      } else if (!(canHover.matches && track.matches(":hover"))) {
+        const halfWidth = track.offsetWidth / 2;
+        if (halfWidth > 0) {
+          const speed = halfWidth / (SECONDS_PER_SET * repeat);
+          offset = (offset + speed * elapsedSeconds) % halfWidth;
+          track.style.transform = `translateX(${-offset}px)`;
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    };
+
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [repeat]);
+
   const baseSet = Array.from({ length: repeat }, () => SEO_SENTIMENT_COMPANIES).flat();
   const items = [...baseSet, ...baseSet];
-  // Keep scroll speed constant (~px/s of the single-copy baseline) as repeat grows.
-  const durationSeconds = 28 * repeat;
 
   return (
     <div
@@ -88,12 +131,11 @@ export function PopularSentimentTickers() {
         }
       }}
     >
-      {/* Keyboard focus and reduced motion stop the scroll outright (not just
-          pause it) so the focused link sits still and can be scrolled into view. */}
+      {/* pr-8 matches gap-8 so the two halves are exactly equal in width and the
+          loop point is seamless. */}
       <div
         ref={setRef}
-        className="flex w-max gap-8 py-2 whitespace-nowrap [animation-name:ticker-tape] [animation-timing-function:linear] [animation-iteration-count:infinite] hover:[animation-play-state:paused] focus-within:[animation-name:none] motion-reduce:[animation-name:none]"
-        style={{ animationDuration: `${durationSeconds}s` }}
+        className="flex w-max gap-8 py-2 pr-8 whitespace-nowrap"
       >
         {items.map((company, index) => {
           const info = prices[company.ticker];
