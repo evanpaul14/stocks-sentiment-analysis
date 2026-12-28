@@ -167,8 +167,8 @@ export default async function BlogSlugPage({ params }: BlogSlugPageProps) {
 
 function SubscribeSection({ className }: { className: string }) {
   return (
-    <section className={`${className} rounded-none border border-border bg-card p-4`}>
-      <h2 className="mb-2 text-sm font-medium">Get the daily market wrap by email</h2>
+    <section className={`${className} signup-panel p-5`}>
+      <h2 className="section-title mb-3">Get the daily market wrap by email</h2>
       <EmailSubscribeForm />
     </section>
   );
@@ -200,7 +200,7 @@ function BlogPostView({ slug, post }: { slug: string; post: BlogPost }) {
         ])}
       />
       <article>
-        <h1 className="text-2xl font-semibold">{post.frontmatter.title}</h1>
+        <h1 className="article-title">{post.frontmatter.title}</h1>
         <p className="mt-1 text-xs text-muted-foreground">
           {formatLongDate(post.frontmatter.publishedAt)}
           {" · "}
@@ -215,12 +215,12 @@ function BlogPostView({ slug, post }: { slug: string; post: BlogPost }) {
       <SubscribeSection className="mt-10" />
 
       {related.length > 0 && (
-        <section className="mt-12 border-t border-border pt-6">
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">More posts</h2>
-          <ul className="space-y-1">
+        <section className="mt-12">
+          <h2 className="section-title mb-3">More posts</h2>
+          <ul className="space-y-1.5">
             {related.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="text-sm hover:underline">
+                <Link href={`/blog/${p.slug}`} className="ticket-row block px-3 py-2.5 text-sm">
                   {p.frontmatter.title}
                 </Link>
               </li>
@@ -303,7 +303,7 @@ function SeoPageBody({
     <>
       <div className="prose prose-invert mt-4 max-w-none text-sm leading-relaxed">
         <p>{sections.intro}</p>
-        <h2 className="text-lg font-medium">{sentimentHeading}</h2>
+        <h2 className="section-title">{sentimentHeading}</h2>
         <p>{sections.sentimentSummary}</p>
         <p className="text-xs">
           <Link
@@ -315,8 +315,8 @@ function SeoPageBody({
         </p>
       </div>
 
-      <section className="mt-6 rounded-none border border-border bg-card p-4">
-        <h2 className="mb-3 text-sm font-medium text-muted-foreground">
+      <section className="panel mt-6 p-4">
+        <h2 className="section-title mb-3">
           Sentiment vs. Price (90 days)
         </h2>
         <SentimentPriceOverlayChart data={overlay} />
@@ -326,7 +326,7 @@ function SeoPageBody({
       </section>
 
       <div className="prose prose-invert mt-6 max-w-none text-sm leading-relaxed">
-        <h2 className="text-lg font-medium">Outlook</h2>
+        <h2 className="section-title">Outlook</h2>
         <p>{sections.prediction}</p>
       </div>
     </>
@@ -342,14 +342,14 @@ function RelatedCompanies({
 }) {
   if (companies.length === 0) return null;
   return (
-    <section className="mt-10 border-t border-border pt-6">
-      <h2 className="mb-3 text-sm font-medium text-muted-foreground">{heading}</h2>
+    <section className="mt-10">
+      <h2 className="section-title mb-3">{heading}</h2>
       <ul className="flex flex-wrap gap-2">
         {companies.map((c) => (
           <li key={c.ticker}>
             <Link
               href={`/blog/${companySlug(c.companyName)}`}
-              className="rounded-none border border-border px-3 py-1 text-xs hover:bg-muted"
+              className="chip block px-3 py-1.5 text-xs"
             >
               {c.companyName}
             </Link>
@@ -383,7 +383,7 @@ function SeoSentimentPageView({ data }: { data: SeoSentimentPageData }) {
           },
         ])}
       />
-      <h1 className="text-2xl font-semibold">
+      <h1 className="article-title">
         What is the sentiment of {company.companyName} ({ticker}) Stock?
       </h1>
 
@@ -462,14 +462,14 @@ function IndexWeeklyRecapView({
           },
         ])}
       />
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="article-title">{title}</h1>
 
       <SeoHeroAndDate data={data} alt={`${company.companyName} performance`} />
 
       <div className="mt-4 grid grid-cols-2 gap-3">
-        <div className="rounded-none border border-border p-3">
+        <div className="panel p-3">
           <p className="text-xs text-muted-foreground">Latest close</p>
-          <p className="font-medium tabular-nums">
+          <p className="figure text-lg">
             {indexWeekly.price != null ? indexWeekly.price.toFixed(2) : "—"}
           </p>
           {indexWeekly.dayChangePercent != null && (
@@ -480,11 +480,11 @@ function IndexWeeklyRecapView({
             />
           )}
         </div>
-        <div className="rounded-none border border-border p-3">
+        <div className="panel p-3">
           <p className="text-xs text-muted-foreground">Week of {indexWeekly.weekOfLabel}</p>
           <SignedPercent
             value={indexWeekly.weekChangePercent}
-            className="font-medium tabular-nums"
+            className="figure text-lg"
           />
         </div>
       </div>

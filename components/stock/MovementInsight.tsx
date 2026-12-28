@@ -70,15 +70,15 @@ export function MovementInsight({
   if (!qualifies) return null;
 
   return (
-    <section className="mb-8 rounded-none border border-primary/30 bg-primary/5 p-4 shadow-sm">
-      <h2 className="mb-2 text-sm font-medium text-primary">Why is it moving?</h2>
+    <section className="mb-8 slip p-5 pb-8">
+      <h2 className="section-title mb-2">Why is it moving?</h2>
       {/* Polite live region so the loading -> result/error swap is announced. */}
       <div aria-live="polite">
         {state.status === "loading" ? (
-          <p className="text-sm text-muted-foreground">Analyzing recent headlines…</p>
+          <p className="text-sm">Analyzing recent headlines…</p>
         ) : state.status === "error" ? (
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm">
               We couldn&apos;t generate an explanation for this move right now.
             </p>
             <button
@@ -87,13 +87,13 @@ export function MovementInsight({
                 setState({ status: "loading" });
                 setRetryCount((n) => n + 1);
               }}
-              className="shrink-0 rounded-none border border-primary/40 px-3 py-1 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+              className="shrink-0 bg-background px-3 py-1.5 text-sm font-semibold text-foreground hover:bg-[var(--cobalt)]"
             >
               Retry
             </button>
           </div>
         ) : (
-          <p className="text-base leading-relaxed">{state.insight.summary}</p>
+          <p className="text-base leading-relaxed font-medium">{state.insight.summary}</p>
         )}
       </div>
     </section>

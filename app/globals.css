@@ -202,7 +202,7 @@
     text-decoration-thickness: 2px;
   }
   .prose :where(blockquote) {
-    border-left: 2px solid var(--color-border);
+    border-left: 6px solid var(--color-primary);
     padding-left: 1em;
     color: var(--color-muted-foreground);
     font-style: italic;
@@ -500,6 +500,82 @@
   font-stretch: 125%;
 }
 
+/* ---------- Headings, panels and slips ---------- */
+
+.page-title,
+.article-title,
+.section-title,
+.figure,
+.prose :where(h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.page-title {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-stretch: 78%;
+  line-height: 1;
+  text-wrap: balance;
+  animation: hero-stretch 0.4s var(--snap);
+}
+/* Headlines and company names can be long, so they start smaller. */
+.article-title {
+  font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+  font-stretch: 82%;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.section-title {
+  font-size: 1.25rem;
+  font-stretch: 88%;
+  line-height: 1.25;
+}
+.figure {
+  font-stretch: 85%;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  background: var(--card);
+}
+.signup-panel,
+.popup {
+  background: var(--cobalt);
+  color: var(--foreground);
+}
+.popup[open] {
+  animation: popup-rise 0.26s var(--snap);
+}
+@keyframes popup-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(3rem);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* White order slip with a torn edge, as in the menu. */
+.slip {
+  background: var(--foreground);
+  color: var(--background);
+  mask: radial-gradient(circle at 50% 100%, transparent 6px, #000 6.5px) 0 0 / 20px 100%;
+}
+.punched {
+  mask: radial-gradient(circle at 0 50%, transparent 5px, #000 5.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 5px, #000 5.5px) right / 51% 100% no-repeat;
+}
+
+.chip {
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 600;
+}
+.chip:is(:hover, :focus-visible) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
 /* ---------- Home hero ---------- */
 
 .hero-title {
@@ -521,7 +597,9 @@
   .candles > span,
   .floor-menu *,
   .ticket-row,
-  .hero-title {
+  .hero-title,
+  .page-title,
+  .popup[open] {
     animation: none !important;
   }
   .menu-trigger,

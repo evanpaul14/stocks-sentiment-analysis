@@ -49,10 +49,10 @@ export function SentimentEngineSection() {
         {FEATURES.map(({ icon: Icon, title, description, detail }) => (
           <Card key={title} className="text-left">
             <CardContent className="flex flex-col gap-3">
-              <div className="flex size-9 items-center justify-center rounded-none bg-primary/10 text-primary">
+              <div className="flex size-9 items-center justify-center bg-primary text-primary-foreground">
                 <Icon className="size-4.5" aria-hidden="true" />
               </div>
-              <h3 className="font-medium">{title}</h3>
+              <h3 className="section-title">{title}</h3>
               <p className="text-sm text-muted-foreground">{description}</p>
               <p className="mt-auto text-xs text-primary">{detail}</p>
             </CardContent>

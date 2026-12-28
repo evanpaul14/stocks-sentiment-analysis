@@ -52,7 +52,7 @@ export function LivePrice({
   return (
     <div>
       <div className="flex items-baseline gap-3">
-        <span className="text-3xl font-semibold tabular-nums">
+        <span className="figure text-5xl">
           {price != null ? `$${price.toFixed(2)}` : "—"}
         </span>
         {changePercent != null && (

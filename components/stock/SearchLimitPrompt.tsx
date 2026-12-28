@@ -83,15 +83,15 @@ export function SearchLimitPrompt({ symbol, used, limit, limited, children }: Se
           if (e.target === dialogRef.current) dismiss();
         }}
         aria-labelledby="search-limit-title"
-        className={`m-auto w-[min(92vw,26rem)] rounded-none border border-border bg-card p-6 text-card-foreground shadow-lg ${
+        className={`m-auto w-[min(92vw,26rem)] popup p-6 ${
           // Non-modal at the limit: pinned below the 4rem header, centered in the rest of the viewport.
-          limited ? "fixed inset-x-0 top-16 bottom-0 h-fit" : "backdrop:bg-black/50"
+          limited ? "fixed inset-x-0 top-16 bottom-0 h-fit" : "backdrop:bg-background/80"
         }`}
       >
-        <h2 id="search-limit-title" className="text-lg font-semibold">
+        <h2 id="search-limit-title" className="section-title">
           {limited ? "You've used all your free searches" : "Create a free account"}
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm">
           {limited
             ? `Visitors without an account get ${limit} stock searches per day. Sign up for free to search without limits.`
             : `You have ${remaining} of ${limit} free searches left today. Sign up for free to search without limits, plus a saved watchlist and search history across devices.`}
@@ -100,13 +100,13 @@ export function SearchLimitPrompt({ symbol, used, limit, limited, children }: Se
           <Link
             href="/signup"
             data-umami-event={limited ? "search-limit-signup" : "search-intro-signup"}
-            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/80"
+            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-foreground"
           >
             Sign up free
           </Link>
           <Link
             href="/login"
-            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center border border-border bg-background px-3 text-sm font-medium hover:bg-muted"
+            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-background px-4 text-sm font-semibold hover:bg-foreground hover:text-background"
           >
             Log in
           </Link>
@@ -121,21 +121,21 @@ export function SearchLimitPrompt({ symbol, used, limit, limited, children }: Se
 
 function LockedNotice() {
   return (
-    <section className="rounded-none border border-border bg-card p-6">
-      <h2 className="text-lg font-medium">Free search limit reached</h2>
+    <section className="panel p-6">
+      <h2 className="section-title">Free search limit reached</h2>
       <p className="mt-2 text-sm text-muted-foreground">
         Sign up for free to search without limits, or come back tomorrow.
       </p>
       <div className="mt-4 flex gap-2">
         <Link
           href="/signup"
-          className="inline-flex h-8 pointer-coarse:h-11 items-center bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/80"
+          className="inline-flex h-8 pointer-coarse:h-11 items-center bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-foreground"
         >
           Sign up free
         </Link>
         <Link
           href="/login"
-          className="inline-flex h-8 pointer-coarse:h-11 items-center border border-border bg-background px-3 text-sm font-medium hover:bg-muted"
+          className="inline-flex h-8 pointer-coarse:h-11 items-center bg-background px-4 text-sm font-semibold hover:bg-foreground hover:text-background"
         >
           Log in
         </Link>

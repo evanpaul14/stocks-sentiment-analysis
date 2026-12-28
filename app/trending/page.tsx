@@ -22,20 +22,20 @@ export default async function TrendingPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-semibold">Trending</h1>
+      <h1 className="mb-2 page-title">Trending</h1>
       <TrendingTabs />
 
       <div className="space-y-10">
         <section>
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">StockTwits</h2>
+          <h2 className="mb-3 section-title">StockTwits</h2>
           <TrendingList items={stocktwits} />
         </section>
         <section>
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">Reddit</h2>
+          <h2 className="mb-3 section-title">Reddit</h2>
           <TrendingList items={reddit} />
         </section>
         <section>
-          <h2 className="mb-3 text-sm font-medium text-muted-foreground">Volume</h2>
+          <h2 className="mb-3 section-title">Volume</h2>
           <TrendingList items={volume} />
         </section>
       </div>

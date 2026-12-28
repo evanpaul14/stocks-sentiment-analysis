@@ -40,20 +40,20 @@ export default async function MarketSummaryPage() {
         <p className="text-sm text-muted-foreground">No market summary available yet.</p>
       )}
 
-      <section className="mt-8 rounded-none border border-border bg-card p-4">
-        <h2 className="mb-2 text-sm font-medium">Get the daily wrap by email</h2>
+      <section className="mt-8 signup-panel p-5">
+        <h2 className="section-title mb-3">Get the daily wrap by email</h2>
         <EmailSubscribeForm />
       </section>
 
       {archive.length > 1 && (
         <section className="mt-10">
-          <h2 className="mb-3 text-lg font-medium">Archive</h2>
-          <ul className="space-y-1">
+          <h2 className="section-title mb-3">Archive</h2>
+          <ul className="space-y-1.5">
             {archive.slice(1).map((entry) => (
               <li key={entry.slug}>
                 <Link
                   href={`/market-summary/${entry.slug}`}
-                  className="text-sm hover:underline"
+                  className="ticket-row block px-3 py-2.5 text-sm"
                 >
                   {entry.title}
                 </Link>

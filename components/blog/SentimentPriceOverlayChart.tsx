@@ -67,20 +67,20 @@ export function SentimentPriceOverlayChart({ data }: SentimentPriceOverlayChartP
             />
             <Line
               yAxisId="sentiment"
-              type="monotone"
+              type="linear"
               dataKey="averageSentiment"
               stroke="var(--color-chart-2)"
-              strokeWidth={2}
+              strokeWidth={3}
               dot={{ r: 3, fill: "var(--color-chart-2)", strokeWidth: 0 }}
               connectNulls
               isAnimationActive={false}
             />
             <Line
               yAxisId="price"
-              type="monotone"
+              type="linear"
               dataKey="price"
               stroke="var(--color-chart-1)"
-              strokeWidth={2}
+              strokeWidth={3}
               dot={false}
               connectNulls
               isAnimationActive={false}

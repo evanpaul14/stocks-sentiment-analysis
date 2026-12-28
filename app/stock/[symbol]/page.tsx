@@ -98,7 +98,7 @@ export default async function StockPage({ params }: StockPageProps) {
             <CompanyLogo symbol={stockInfo.symbol} companyName={stockInfo.companyName} />
             <div>
               <p className="text-sm text-muted-foreground">{stockInfo.symbol}</p>
-              <h1 className="text-2xl font-semibold">{stockInfo.companyName}</h1>
+              <h1 className="article-title">{stockInfo.companyName}</h1>
             </div>
           </header>
         </SearchLimitPrompt>
@@ -138,10 +138,10 @@ export default async function StockPage({ params }: StockPageProps) {
           <CompanyLogo symbol={stockInfo.symbol} companyName={stockInfo.companyName} />
           <div>
             <p className="text-sm text-muted-foreground">{stockInfo.symbol}</p>
-            <h1 className="text-2xl font-semibold">{stockInfo.companyName}</h1>
+            <h1 className="article-title">{stockInfo.companyName}</h1>
           </div>
         </div>
-        <div className="mt-2 flex items-center justify-between gap-3">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
           <LivePrice
             symbol={stockInfo.symbol}
             initialPrice={stockInfo.currentPrice}
@@ -158,10 +158,11 @@ export default async function StockPage({ params }: StockPageProps) {
         </div>
       </header>
 
-      <section className="mb-8 rounded-none border border-border bg-card p-4">
+      <section className="mb-8 panel p-4">
         <PriceChart
           symbol={stockInfo.symbol}
           data={historicalData}
+          dayChangePercent={stockInfo.regularMarketChangePercent}
         />
       </section>
 
@@ -185,7 +186,7 @@ export default async function StockPage({ params }: StockPageProps) {
 
       <section className="mb-8">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-medium">News Sentiment</h2>
+          <h2 className="section-title">News Sentiment</h2>
           <Link
             href="/blog/how-we-classify-news-sentiment"
             className="shrink-0 text-xs text-muted-foreground underline hover:text-foreground"
@@ -209,7 +210,7 @@ export default async function StockPage({ params }: StockPageProps) {
             href={`/blog/${companySlug(seoCompany.companyName)}`}
             className="text-primary underline hover:no-underline"
           >
-            Read the full {stockInfo.symbol} sentiment analysis →
+            Read the full {stockInfo.symbol} sentiment analysis
           </Link>
         </p>
       )}
@@ -231,9 +232,9 @@ async function getAnonSearchStatus(symbol: string): Promise<AnonSearchStatus | n
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-none border border-border p-3">
+    <div className="panel p-3">
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="font-medium">{value}</p>
+      <p className="figure mt-0.5 text-lg">{value}</p>
     </div>
   );
 }

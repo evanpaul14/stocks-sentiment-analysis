@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import type { NewsArticle } from "@/lib/integrations/news";
 import type { SentimentLabel } from "@/lib/sentiment/labels";
@@ -130,7 +130,7 @@ export function SentimentStream({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={progressPercent}
-            className="h-2 w-full overflow-hidden rounded-none bg-muted"
+            className="h-3 w-full overflow-hidden rounded-none bg-muted"
           >
             <div
               className="h-full bg-primary transition-all"
@@ -157,10 +157,11 @@ export function SentimentStream({
       </div>
 
       <ul className="space-y-2">
-        {results.map(({ article, sentiment }) => (
+        {results.map(({ article, sentiment }, index) => (
           <li
             key={article.link}
-            className="flex items-start justify-between gap-3 rounded-none border border-border p-3 text-sm"
+            className="ticket-row flex items-start justify-between gap-3 p-3 text-sm"
+            style={{ "--i": index } as CSSProperties}
           >
             <div className="min-w-0">
               <a
@@ -195,11 +196,8 @@ function SentimentBadge({ sentiment }: { sentiment: ArticleSentiment["sentiment"
   }
   return (
     <span
-      className="shrink-0 rounded-none px-2 py-0.5 text-xs font-medium capitalize"
-      style={{
-        color: SENTIMENT_TEXT_COLORS[sentiment],
-        border: `1px solid ${SENTIMENT_TEXT_COLORS[sentiment]}`,
-      }}
+      className="shrink-0 px-2 py-0.5 text-xs font-semibold text-background capitalize"
+      style={{ backgroundColor: SENTIMENT_TEXT_COLORS[sentiment] }}
     >
       {sentiment}
     </span>

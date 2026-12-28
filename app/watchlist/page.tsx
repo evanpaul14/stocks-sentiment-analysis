@@ -69,7 +69,7 @@ export default function WatchlistPage() {
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-semibold">Watchlist</h1>
+      <h1 className="mb-6 page-title">Watchlist</h1>
 
       {entries.length === 0 ? (
         <div className="flex flex-col items-start gap-3">

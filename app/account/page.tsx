@@ -133,9 +133,9 @@ export default function AccountPage() {
 
   return (
     <main className="mx-auto max-w-sm px-4 py-10">
-      <h1 className="mb-6 text-2xl font-semibold">Account</h1>
+      <h1 className="mb-6 page-title">Account</h1>
 
-      <dl className="mb-8 space-y-3 text-sm">
+      <dl className="panel mb-3 space-y-3 p-4 text-sm">
         <div className="flex justify-between gap-4">
           <dt className="text-muted-foreground">Email</dt>
           <dd className="truncate font-medium">{user.email}</dd>
@@ -155,7 +155,7 @@ export default function AccountPage() {
       </dl>
 
       {subscription !== "unavailable" && (
-        <div className="mb-8 flex items-center justify-between gap-4 rounded-none border p-3">
+        <div className="mb-8 flex items-center justify-between gap-4 panel p-4">
           <div>
             <p className="text-sm font-medium">Market summary emails</p>
             <p className="text-xs text-muted-foreground">
@@ -198,7 +198,7 @@ export default function AccountPage() {
             role="group"
             aria-label="Confirm account deletion"
             aria-describedby="delete-account-warning"
-            className="rounded-none border border-destructive/30 p-3"
+            className="panel p-4"
           >
             <p id="delete-account-warning" className="mb-3 text-xs text-muted-foreground">
               This permanently deletes your account, watchlist, and search history. This

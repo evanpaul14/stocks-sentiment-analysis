@@ -18,7 +18,7 @@ export default function Home() {
           <p className="max-w-md text-lg text-muted-foreground">
             Real-time prices and AI-powered news sentiment for any stock.
           </p>
-          <SearchBar className="max-w-xl" />
+          <SearchBar large className="max-w-xl" />
         </div>
 
         <div className="flex items-center justify-center bg-[var(--cobalt)] px-4 py-14 sm:px-6">

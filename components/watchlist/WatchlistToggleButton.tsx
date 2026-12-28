@@ -65,7 +65,7 @@ export function WatchlistToggleButton({
           data-icon="inline-start"
           onAnimationEnd={() => setJustAdded(false)}
         />
-        {inWatchlist ? "In Watchlist" : "Add to Watchlist"}
+        {inWatchlist ? "In watchlist" : "Add to watchlist"}
       </Button>
       <dialog
         ref={dialogRef}
@@ -73,12 +73,12 @@ export function WatchlistToggleButton({
           if (e.target === dialogRef.current) dialogRef.current?.close();
         }}
         aria-labelledby="watchlist-account-title"
-        className="m-auto w-[min(92vw,26rem)] rounded-none border border-border bg-card p-6 text-card-foreground shadow-lg backdrop:bg-black/50"
+        className="m-auto w-[min(92vw,26rem)] popup p-6 backdrop:bg-background/80"
       >
-        <h2 id="watchlist-account-title" className="text-lg font-semibold">
+        <h2 id="watchlist-account-title" className="section-title">
           Your watchlist works best with an account
         </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="mt-2 text-sm">
           Sign up for free to keep {symbol} and the rest of your watchlist synced across all your
           devices. Without an account it&apos;s only saved in this browser and can be lost if you
           clear your data.
@@ -87,13 +87,13 @@ export function WatchlistToggleButton({
           <Link
             href="/signup"
             data-umami-event="watchlist-prompt-signup"
-            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/80"
+            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-foreground"
           >
             Sign up free
           </Link>
           <Link
             href="/login"
-            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center border border-border bg-background px-3 text-sm font-medium hover:bg-muted"
+            className="inline-flex h-8 pointer-coarse:h-11 items-center justify-center bg-background px-4 text-sm font-semibold hover:bg-foreground hover:text-background"
           >
             Log in
           </Link>
