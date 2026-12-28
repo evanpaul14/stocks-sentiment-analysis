@@ -4,8 +4,11 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useSession } from "@/lib/auth/useSession";
 import { readHistory, recordSearch, subscribeToHistory } from "./storage";
 
+// One shared reference: a new array per call makes React warn about an infinite loop.
+const EMPTY_HISTORY: string[] = [];
+
 function getServerSnapshot(): string[] {
-  return [];
+  return EMPTY_HISTORY;
 }
 
 /**

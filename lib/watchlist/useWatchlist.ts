@@ -11,8 +11,11 @@ import {
   type WatchlistEntry,
 } from "./storage";
 
+// One shared reference: a new array per call makes React warn about an infinite loop.
+const EMPTY_ENTRIES: WatchlistEntry[] = [];
+
 function getServerSnapshot(): WatchlistEntry[] {
-  return [];
+  return EMPTY_ENTRIES;
 }
 
 interface ServerWatchlistEntry {

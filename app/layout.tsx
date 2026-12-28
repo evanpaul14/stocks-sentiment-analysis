@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Fraunces, Hanken_Grotesk } from "next/font/google";
+import { Anybody, Hanken_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { PageWipe } from "@/components/motion/PageWipe";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { JsonLd } from "@/lib/seo/JsonLd";
@@ -8,10 +9,11 @@ import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/structuredData";
 import "./globals.css";
 import { siteBaseUrl } from "@/lib/seo/siteUrl";
 
-const fontDisplay = Fraunces({
+const fontDisplay = Anybody({
   variable: "--font-display",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT"],
+  // The width axis drives the stretch on selected menu items and tickers.
+  axes: ["wdth"],
 });
 
 const fontBody = Hanken_Grotesk({
@@ -68,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <Footer />
+        <PageWipe />
         <AnalyticsProvider />
       </body>
     </html>

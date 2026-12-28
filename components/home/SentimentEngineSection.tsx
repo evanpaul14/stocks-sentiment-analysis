@@ -32,13 +32,10 @@ export function SentimentEngineSection() {
       aria-labelledby="sentiment-engine-heading"
       className="relative z-10 w-full max-w-5xl px-4 py-16"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-medium tracking-widest text-primary uppercase">
-          How the sentiment score works
-        </p>
+      <div className="max-w-2xl">
         <h2
           id="sentiment-engine-heading"
-          className="mt-3 font-serif text-3xl font-medium tracking-tight text-balance sm:text-4xl"
+          className="font-serif text-3xl font-extrabold text-balance sm:text-4xl"
         >
           AI stock sentiment analysis, built for a quick read
         </h2>
@@ -63,7 +60,7 @@ export function SentimentEngineSection() {
         ))}
       </div>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-sm text-muted-foreground">
         <Link href="/blog/how-we-classify-news-sentiment" className="text-foreground underline">
           Read the full sentiment methodology
         </Link>{" "}

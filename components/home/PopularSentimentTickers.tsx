@@ -79,7 +79,7 @@ export function PopularSentimentTickers() {
   return (
     <div
       ref={containerRef}
-      className="relative z-10 w-full overflow-hidden border-y border-border bg-card/60 backdrop-blur motion-reduce:overflow-x-auto"
+      className="relative z-10 w-full overflow-hidden border-y border-border bg-card motion-reduce:overflow-x-auto"
       onBlur={(e) => {
         // Focusing a link scrolls this overflow container to reveal it; reset
         // once focus leaves so the animated loop starts from a clean offset.

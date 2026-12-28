@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWatchlist } from "@/lib/watchlist/useWatchlist";
@@ -91,13 +91,14 @@ export default function WatchlistPage() {
             return (
               <li
                 key={entry.symbol}
-                className="flex items-center justify-between gap-3 rounded-none border border-border p-3 transition-colors duration-150 hover:border-foreground/20 hover:bg-muted/50"
+                className="flex items-center justify-between gap-3 ticket-row p-3"
+                style={{ "--i": index } as CSSProperties}
               >
                 <Link
                   href={`/stock/${entry.symbol}`}
                   className="min-w-0 flex-1"
                 >
-                  <p className="font-medium">{entry.symbol}</p>
+                  <p className="ticket-symbol">{entry.symbol}</p>
                   <p className="truncate text-xs text-muted-foreground">
                     {entry.companyName}
                   </p>
@@ -114,6 +115,7 @@ export default function WatchlistPage() {
                 <Button
                   type="button"
                   variant="ghost"
+                  className="hover:bg-foreground"
                   size="icon-sm"
                   aria-label={`Remove ${entry.symbol} from watchlist`}
                   data-remove-button
