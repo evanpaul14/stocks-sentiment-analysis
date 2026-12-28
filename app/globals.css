@@ -232,7 +232,8 @@
   margin-right: -1px;
   background: var(--cobalt);
 }
-/* Leading edge: a marigold cap and a wick, both off-screen once settled. */
+/* Leading edge: a marigold cap and a wick, both off-screen once settled. Sized in
+   % of the column, not vh: phone toolbars make the visible area shorter than vh. */
 .candles > span::before,
 .candles > span::after {
   content: "";
@@ -241,13 +242,13 @@
 }
 .candles > span::before {
   inset-inline: 0;
-  height: 9vh;
+  height: 9%;
   background: var(--primary);
 }
 .candles > span::after {
   left: calc(50% - 2px);
   width: 4px;
-  height: 20vh;
+  height: 20%;
   background: var(--foreground);
 }
 [data-motion="clear"] .candles > span::before,
@@ -261,13 +262,16 @@
     transform: translateY(122%);
   }
 }
+/* Hidden at the end so no sliver can linger at the screen edge. */
 @keyframes candle-drop {
   to {
+    visibility: hidden;
     transform: translateY(122%);
   }
 }
 @keyframes candle-clear {
   to {
+    visibility: hidden;
     transform: translateY(-122%);
   }
 }
