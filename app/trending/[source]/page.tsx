@@ -47,7 +47,7 @@ export default async function TrendingSourcePage({ params }: TrendingSourcePageP
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-semibold">Trending</h1>
+      <h1 className="mb-2 page-title">Trending</h1>
       <TrendingTabs active={typedSource} />
       <TrendingList items={items} />
     </main>

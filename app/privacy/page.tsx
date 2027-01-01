@@ -12,7 +12,7 @@ const LAST_UPDATED = "September 11, 2026";
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <h1 className="mb-2 text-2xl font-semibold">Privacy Policy</h1>
+      <h1 className="mb-2 page-title">Privacy Policy</h1>
       <p className="mb-6 text-xs text-muted-foreground">Last updated: {LAST_UPDATED}</p>
 
       <div className="prose prose-invert max-w-none space-y-4 text-sm leading-relaxed text-muted-foreground">
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           an account or providing any personal information.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Information we collect</h2>
+        <h2 className="section-title text-foreground">Information we collect</h2>
         <p>
           <strong className="text-foreground">Anonymous visitors.</strong> Users who do not create
           an account have their watchlist and recent search history stored exclusively in their
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           persisted to a database, and is not used to construct profiles of individual visitors.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">How we use your information</h2>
+        <h2 className="section-title text-foreground">How we use your information</h2>
         <p>
           The information described above is used solely to: operate the features a user elects
           to use (accounts, watchlists, search history, and email digests); respond to
@@ -91,7 +91,7 @@ export default function PrivacyPage() {
           Service.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Legal basis for processing</h2>
+        <h2 className="section-title text-foreground">Legal basis for processing</h2>
         <p>
           For users located in the European Economic Area, the United Kingdom, or another
           jurisdiction requiring a stated legal basis for processing, we rely on the following
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
           to such withdrawal.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Cookies and similar technology</h2>
+        <h2 className="section-title text-foreground">Cookies and similar technology</h2>
         <p>
           Where an account is created, Supabase sets essential cookies to maintain the
           user&rsquo;s signed-in session. These cookies are required for the account feature to
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
           cross-site tracking cookies.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Analytics</h2>
+        <h2 className="section-title text-foreground">Analytics</h2>
         <p>
           We employ Umami, a cookie-free analytics tool, to understand aggregate usage of the
           Service (for example, which pages are most frequently visited). Analytics are provided
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
           other websites; accordingly, no individual visitor profile is created.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Third-party data sources</h2>
+        <h2 className="section-title text-foreground">Third-party data sources</h2>
         <p>
           Stock prices, news headlines, and social sentiment displayed on the Service are sourced
           from third-party providers, including Yahoo Finance, Google News, StockTwits, Reddit
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
           direct relationship between the user and any such provider.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Data retention</h2>
+        <h2 className="section-title text-foreground">Data retention</h2>
         <p>
           Account data (watchlist, search history, and email address) is retained for as long as
           the account remains active. Contact form submissions are retained only for as long as
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
           and irrevocably deleted.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Your choices and rights</h2>
+        <h2 className="section-title text-foreground">Your choices and rights</h2>
         <p>
           Account holders may view and delete their watchlist and search history, and may
           permanently delete their account and all associated data, through their{" "}
@@ -161,7 +161,7 @@ export default function PrivacyPage() {
           law.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Data security</h2>
+        <h2 className="section-title text-foreground">Data security</h2>
         <p>
           We employ industry-standard measures to protect user information, including encrypted
           connections (HTTPS) and delegation of password storage and authentication to Supabase
@@ -169,7 +169,7 @@ export default function PrivacyPage() {
           entirely secure, and no guarantee of absolute security can be made.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Children&rsquo;s privacy</h2>
+        <h2 className="section-title text-foreground">Children&rsquo;s privacy</h2>
         <p>
           The Service is not directed to children under the age of thirteen, and we do not
           knowingly collect personal information from children under thirteen. Any person who
@@ -177,7 +177,7 @@ export default function PrivacyPage() {
           and such information will be deleted.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">International visitors</h2>
+        <h2 className="section-title text-foreground">International visitors</h2>
         <p>
           We operate from the United States, and all information collected is processed and
           stored on servers located within the United States. Users accessing the Service from
@@ -186,7 +186,7 @@ export default function PrivacyPage() {
           than those of their country of residence.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Governing law</h2>
+        <h2 className="section-title text-foreground">Governing law</h2>
         <p>
           This Privacy Policy is governed by the laws of the United States, without regard to
           conflict-of-law principles, except to the extent that applicable law (including the
@@ -194,14 +194,14 @@ export default function PrivacyPage() {
           this provision, in which case such rights remain in full force and effect.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Changes to this policy</h2>
+        <h2 className="section-title text-foreground">Changes to this policy</h2>
         <p>
           This Privacy Policy may be updated from time to time. Material changes will be reflected
           by an update to the &ldquo;Last updated&rdquo; date above. Continued use of the Service
           following any such change constitutes acceptance of the updated Privacy Policy.
         </p>
 
-        <h2 className="text-base font-medium text-foreground">Contact</h2>
+        <h2 className="section-title text-foreground">Contact</h2>
         <p>
           Questions regarding this Privacy Policy, or requests to access, correct, or delete
           personal information, may be directed to us via the{" "}

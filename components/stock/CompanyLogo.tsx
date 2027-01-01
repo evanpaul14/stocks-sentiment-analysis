@@ -38,7 +38,7 @@ export function CompanyLogo({ symbol, companyName, size = 40 }: CompanyLogoProps
   if (failed) {
     return (
       <div
-        className="flex shrink-0 items-center justify-center rounded-none border border-border bg-muted text-sm font-medium text-muted-foreground"
+        className="flex shrink-0 items-center justify-center bg-primary font-serif text-lg font-extrabold text-primary-foreground"
         style={{ width: size, height: size }}
         aria-hidden="true"
       >
@@ -60,7 +60,7 @@ export function CompanyLogo({ symbol, companyName, size = 40 }: CompanyLogoProps
       // re-encoded the small webp at quality 75 and capped the 2x srcset
       // entry at the source width, which is what made logos look blurry.
       unoptimized
-      className="shrink-0 rounded-none border border-border bg-card object-contain"
+      className="shrink-0 bg-card object-contain"
       style={{ width: size, height: size }}
       onError={() => setFailed(true)}
     />

@@ -52,7 +52,7 @@ export function EmailSubscribeForm() {
           placeholder="you@example.com"
           className="min-w-0 flex-1 rounded-none border border-field bg-background px-3 py-2 text-sm pointer-coarse:min-h-11 pointer-coarse:text-base outline-none focus:border-ring focus:ring-3 focus:ring-ring/50"
         />
-        <Button type="submit" disabled={status === "loading"}>
+        <Button type="submit" disabled={status === "loading"} className="h-auto pointer-coarse:h-auto">
           {status === "loading" ? "Subscribing…" : "Subscribe"}
         </Button>
       </div>

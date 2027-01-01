@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { TrendingItem } from "@/lib/trending/getTrendingSourceData";
 
@@ -20,12 +21,13 @@ export function TrendingList({ items }: TrendingListProps) {
         <li key={item.symbol}>
           <Link
             href={`/stock/${item.symbol}`}
-            className="flex items-center justify-between gap-3 rounded-none border border-border p-3 text-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-foreground/20 hover:bg-muted hover:shadow-sm active:translate-y-0"
+            className="flex items-center justify-between gap-3 ticket-row p-3 text-sm"
+            style={{ "--i": index } as CSSProperties}
           >
             <div className="flex min-w-0 items-center gap-3">
               <span className="w-5 shrink-0 text-xs text-muted-foreground">{index + 1}</span>
               <div className="min-w-0">
-                <p className="font-medium">{item.symbol}</p>
+                <p className="ticket-symbol">{item.symbol}</p>
                 <p className="truncate text-xs text-muted-foreground">{item.companyName}</p>
               </div>
             </div>

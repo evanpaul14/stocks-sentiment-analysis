@@ -71,7 +71,7 @@ export function MarketSummaryArticle({
         ])}
       />
       {faqItems.length > 0 && <JsonLd data={faqPageJsonLd(faqItems)} />}
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="article-title">{title}</h1>
       <p className="mt-1 text-xs text-muted-foreground">{dateLabel}</p>
 
       {imageUrl && (
@@ -81,7 +81,7 @@ export function MarketSummaryArticle({
             alt={title}
             width={1280}
             height={720}
-            className="aspect-video w-full rounded-none border border-border object-cover"
+            className="aspect-video w-full object-cover"
           />
           {imagePhotographerName && (
             <figcaption className="mt-1 text-right text-xs text-muted-foreground">
@@ -105,13 +105,13 @@ export function MarketSummaryArticle({
       )}
 
       {indexes.length > 0 && (
-        <div className="mt-4 grid grid-cols-3 gap-3">
+        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
           {indexes.map((index) => {
             const isUp = (index.changePercent ?? 0) >= 0;
             return (
-              <div key={index.symbol} className="rounded-none border border-border p-3">
+              <div key={index.symbol} className="panel p-3">
                 <p className="text-xs text-muted-foreground">{index.name}</p>
-                <p className="font-medium tabular-nums">
+                <p className="figure sm:text-lg">
                   {index.price != null ? index.price.toFixed(2) : "—"}
                 </p>
                 {index.changePercent != null && (

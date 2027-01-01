@@ -15,7 +15,7 @@ export function TrendingTabs({ active }: { active?: TrendingSource }) {
   const isAll = pathname === "/trending";
 
   return (
-    <nav aria-label="Trending sources" className="mb-6 flex gap-2 border-b border-border">
+    <nav aria-label="Trending sources" className="mb-6 flex border-b-2 border-primary">
       <TabLink href="/trending" label="All" isActive={isAll} />
       {TABS.map((tab) => (
         <TabLink
@@ -34,10 +34,10 @@ function TabLink({ href, label, isActive }: { href: string; label: string; isAct
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`border-b-2 px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+      className={`px-3 py-2 text-sm font-semibold sm:px-4 transition-colors duration-150 ${
         isActive
-          ? "border-primary text-foreground"
-          : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+          ? "bg-primary text-primary-foreground"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground"
       }`}
     >
       {label}

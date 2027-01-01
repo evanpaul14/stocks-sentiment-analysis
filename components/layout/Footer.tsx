@@ -9,9 +9,9 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="bg-[var(--cobalt)]">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:max-w-none sm:px-6 lg:px-10">
-        <p className="max-w-3xl text-xs leading-relaxed text-muted-foreground">
+        <p className="max-w-3xl text-xs leading-relaxed">
           Stock Sentiment provides automated, AI-generated market data and sentiment analysis for
           informational purposes only — it is not financial, investment, or trading advice.
         </p>
@@ -21,13 +21,13 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-muted-foreground transition-colors hover:text-foreground"
+                className="font-semibold underline-offset-4 hover:underline"
               >
                 {link.label}
               </Link>
             ))}
           </nav>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs">
             © {new Date().getFullYear()} Stock Sentiment
           </p>
         </div>

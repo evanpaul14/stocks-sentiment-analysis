@@ -44,12 +44,12 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto max-w-sm px-4 py-10">
-      <h1 className="mb-6 text-2xl font-semibold">Sign in</h1>
+      <h1 className="mb-6 page-title">Sign in</h1>
 
       <button
         type="button"
         onClick={handleGoogle}
-        className="mb-4 flex w-full items-center justify-center gap-3 rounded-none border border-border px-3 py-2 text-sm font-medium transition-colors duration-150 hover:bg-muted/50"
+        className="mb-4 flex w-full items-center justify-center gap-3 bg-foreground px-3 py-2.5 text-sm font-semibold text-background transition-colors duration-100 hover:bg-primary"
       >
         <GoogleIcon className="size-4.5" />
         Continue with Google

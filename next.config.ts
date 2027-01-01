@@ -18,7 +18,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
-  allowedDevOrigins: ["localhost", "127.0.0.1"],
+  // DEV_ALLOWED_ORIGIN: extra hostname for `next dev` behind a proxy, e.g. Tailscale.
+  allowedDevOrigins: [
+    "localhost",
+    "127.0.0.1",
+    ...(process.env.DEV_ALLOWED_ORIGIN ? [process.env.DEV_ALLOWED_ORIGIN] : []),
+  ],
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "logos.stocktwits-cdn.com" },

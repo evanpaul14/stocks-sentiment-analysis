@@ -32,13 +32,10 @@ export function SentimentEngineSection() {
       aria-labelledby="sentiment-engine-heading"
       className="relative z-10 w-full max-w-5xl px-4 py-16"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-medium tracking-widest text-primary uppercase">
-          How the sentiment score works
-        </p>
+      <div className="max-w-2xl">
         <h2
           id="sentiment-engine-heading"
-          className="mt-3 font-serif text-3xl font-medium tracking-tight text-balance sm:text-4xl"
+          className="font-serif text-3xl font-extrabold text-balance sm:text-4xl"
         >
           AI stock sentiment analysis, built for a quick read
         </h2>
@@ -52,10 +49,10 @@ export function SentimentEngineSection() {
         {FEATURES.map(({ icon: Icon, title, description, detail }) => (
           <Card key={title} className="text-left">
             <CardContent className="flex flex-col gap-3">
-              <div className="flex size-9 items-center justify-center rounded-none bg-primary/10 text-primary">
+              <div className="flex size-9 items-center justify-center bg-primary text-primary-foreground">
                 <Icon className="size-4.5" aria-hidden="true" />
               </div>
-              <h3 className="font-medium">{title}</h3>
+              <h3 className="section-title">{title}</h3>
               <p className="text-sm text-muted-foreground">{description}</p>
               <p className="mt-auto text-xs text-primary">{detail}</p>
             </CardContent>
@@ -63,7 +60,7 @@ export function SentimentEngineSection() {
         ))}
       </div>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-sm text-muted-foreground">
         <Link href="/blog/how-we-classify-news-sentiment" className="text-foreground underline">
           Read the full sentiment methodology
         </Link>{" "}

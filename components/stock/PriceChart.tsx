@@ -14,6 +14,8 @@ import type { PricePoint } from "@/lib/integrations/yahoo/historical";
 interface PriceChartProps {
   symbol: string;
   data: PricePoint[];
+  /** Today's move vs. the previous close; colors the Day range to match the headline. */
+  dayChangePercent: number | null;
 }
 
 const RANGES: { label: string; period: string }[] = [
@@ -30,7 +32,7 @@ function formatChange(amount: number, percent: number): string {
   return `${sign}$${Math.abs(amount).toFixed(2)} (${sign}${Math.abs(percent).toFixed(2)}%)`;
 }
 
-export function PriceChart({ symbol, data: initialData }: PriceChartProps) {
+export function PriceChart({ symbol, data: initialData, dayChangePercent }: PriceChartProps) {
   const [period, setPeriod] = useState("1d");
   const [data, setData] = useState(initialData);
   const [isPending, startTransition] = useTransition();
@@ -45,7 +47,7 @@ export function PriceChart({ symbol, data: initialData }: PriceChartProps) {
     return { amount: last - first, percent: ((last - first) / first) * 100 };
   }, [data, period]);
 
-  const isUp = (change?.amount ?? 0) >= 0;
+  const isUp = ((period === "1d" ? dayChangePercent : change?.amount) ?? 0) >= 0;
   const color = isUp ? "var(--color-chart-1)" : "var(--color-destructive)";
 
   function handleRangeChange(nextPeriod: string) {
@@ -92,7 +94,7 @@ export function PriceChart({ symbol, data: initialData }: PriceChartProps) {
             className={`rounded-none px-2 py-1 text-xs font-medium transition-colors ${
               period === range.period
                 ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             {range.label}
@@ -124,10 +126,10 @@ export function PriceChart({ symbol, data: initialData }: PriceChartProps) {
                 formatter={(value) => [`$${Number(value).toFixed(2)}`, "Price"]}
               />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey="price"
                 stroke={color}
-                strokeWidth={2}
+                strokeWidth={3}
                 dot={false}
                 isAnimationActive={false}
               />

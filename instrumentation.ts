@@ -10,6 +10,10 @@ export async function register() {
   const { writeIndexNowKeyFile } = await import("./lib/seo/writeIndexNowKey");
   writeIndexNowKeyFile();
 
+  // Never in `next dev`: the jobs email the real subscriber list, and the
+  // startup catch-up would do so right away on a trading-day evening.
+  if (process.env.NODE_ENV !== "production") return;
+
   const { startScheduler } = await import("./lib/cron/scheduler");
   startScheduler();
 }

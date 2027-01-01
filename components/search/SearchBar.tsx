@@ -8,9 +8,11 @@ import { useSearchHistory } from "@/lib/searchHistory/useSearchHistory";
 interface SearchBarProps {
   showSuggestions?: boolean;
   className?: string;
+  /** Taller field and button, for the home page. */
+  large?: boolean;
 }
 
-export function SearchBar({ showSuggestions = false, className = "max-w-md" }: SearchBarProps) {
+export function SearchBar({ showSuggestions = false, className = "max-w-md", large = false }: SearchBarProps) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const { history, record } = useSearchHistory();
@@ -97,7 +99,9 @@ export function SearchBar({ showSuggestions = false, className = "max-w-md" }: S
             onFocus={() => showSuggestions && setIsOpen(true)}
             onKeyDown={handleKeyDown}
             placeholder="Search a ticker or company (e.g. AAPL, Apple)"
-            className="h-8 w-full rounded-none border border-field bg-background px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base outline-none transition-shadow focus:border-ring focus:ring-3 focus:ring-ring/50"
+            className={`w-full border border-field bg-background outline-none transition-shadow focus:border-ring focus:ring-3 focus:ring-ring/50 ${
+              large ? "h-13 px-4 text-base" : "h-8 px-3 text-sm pointer-coarse:h-11 pointer-coarse:text-base"
+            }`}
             autoComplete="off"
             role={showSuggestions ? "combobox" : undefined}
             aria-expanded={showSuggestions ? isOpen && filteredHistory.length > 0 : undefined}
@@ -122,7 +126,9 @@ export function SearchBar({ showSuggestions = false, className = "max-w-md" }: S
                     role="option"
                     aria-selected={index === highlightedIndex}
                     className={`block w-full px-3 py-2 text-left text-sm transition-colors duration-100 ${
-                      index === highlightedIndex ? "bg-muted" : "hover:bg-muted"
+                      index === highlightedIndex
+                        ? "bg-primary text-primary-foreground"
+                        : "hover:bg-primary hover:text-primary-foreground"
                     }`}
                     onMouseDown={(e) => {
                       e.preventDefault();
@@ -136,7 +142,9 @@ export function SearchBar({ showSuggestions = false, className = "max-w-md" }: S
             </ul>
           )}
         </div>
-        <Button type="submit">Search</Button>
+        <Button type="submit" className={large ? "h-13 px-6 text-base pointer-coarse:h-13" : undefined}>
+          Search
+        </Button>
       </form>
     </div>
   );
