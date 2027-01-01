@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Anybody, Hanken_Grotesk } from "next/font/google";
 import { Header } from "@/components/layout/Header";
-import { PageWipe } from "@/components/motion/PageWipe";
 import { Footer } from "@/components/layout/Footer";
 import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { JsonLd } from "@/lib/seo/JsonLd";
@@ -70,7 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </div>
         <Footer />
-        <PageWipe />
         <AnalyticsProvider />
       </body>
     </html>

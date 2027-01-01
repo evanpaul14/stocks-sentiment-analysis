@@ -3,8 +3,7 @@
 @import "shadcn/tailwind.css";
 
 /*
-  "Trading floor" theme: midnight-blue page, cobalt for the menu and page
-  transitions, marigold for whatever is selected. Mint and coral mean up and
+  "Trading floor" theme: midnight-blue page, cobalt for the menu, marigold for whatever is selected. Mint and coral mean up and
   down only. Chart tokens double as sentiment colors (see components/stock,
   components/trending, components/blog).
 */
@@ -218,7 +217,7 @@
   }
 }
 
-/* ---------- Candlestick transitions ---------- */
+/* ---------- Menu candlesticks ---------- */
 
 .candles {
   position: absolute;
@@ -251,12 +250,6 @@
   height: 20%;
   background: var(--foreground);
 }
-[data-motion="clear"] .candles > span::before,
-[data-motion="clear"] .candles > span::after {
-  bottom: auto;
-  top: 100%;
-}
-
 @keyframes candle-rise {
   from {
     transform: translateY(122%);
@@ -269,20 +262,11 @@
     transform: translateY(122%);
   }
 }
-@keyframes candle-clear {
-  to {
-    visibility: hidden;
-    transform: translateY(-122%);
-  }
-}
 [data-motion="rise"] .candles > span {
   animation: candle-rise 0.34s var(--snap) var(--delay) backwards;
 }
 [data-motion="drop"] .candles > span {
   animation: candle-drop 0.26s cubic-bezier(0.6, 0, 0.9, 0.4) var(--delay) forwards;
-}
-[data-motion="clear"] .candles > span {
-  animation: candle-clear 0.36s cubic-bezier(0.6, 0, 0.3, 1) var(--delay) forwards;
 }
 
 /* ---------- Full-screen menu ---------- */
@@ -461,6 +445,51 @@
   background: var(--chart-3);
 }
 
+/* ---------- Desktop nav ---------- */
+
+.desk-link {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0.35rem 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+.desk-link > span {
+  position: relative;
+  grid-area: 1 / 1;
+}
+.desk-link-sizer {
+  visibility: hidden;
+  font-stretch: 110%;
+}
+.desk-link-label {
+  font-stretch: 72%;
+  transition: font-stretch 0.22s var(--snap);
+}
+.desk-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  mask: radial-gradient(circle at 0 50%, transparent 0.2em, #000 0.22em) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.2em, #000 0.22em) right / 51% 100% no-repeat;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.18s var(--snap);
+}
+.desk-item:is(:hover, :has(:focus-visible)) .desk-link,
+.desk-link[aria-current="page"] {
+  color: var(--primary-foreground);
+}
+.desk-item:is(:hover, :has(:focus-visible)) .desk-link::before,
+.desk-link[aria-current="page"]::before {
+  transform: scaleX(1);
+}
+.desk-item:is(:hover, :has(:focus-visible)) .desk-link-label {
+  font-stretch: 110%;
+}
 /* ---------- Ticket rows ---------- */
 
 /* Stock rows: marigold runs across on hover or focus, like a menu selection. */
@@ -611,7 +640,9 @@
   .floor-link::before,
   .floor-slip-chart > span,
   .ticket-row::before,
-  .ticket-symbol {
+  .ticket-symbol,
+  .desk-link::before,
+  .desk-link-label {
     transition: none;
   }
 }

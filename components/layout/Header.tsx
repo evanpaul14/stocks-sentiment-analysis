@@ -4,18 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Search, User, X } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { DeskLink, DeskNav } from "@/components/layout/DeskNav";
 import { FloorMenu } from "@/components/layout/FloorMenu";
+import { ACCOUNT_ITEM } from "@/components/layout/navItems";
 import { SearchBar } from "@/components/search/SearchBar";
 import { buttonVariants } from "@/components/ui/button";
 import { useSession } from "@/lib/auth/useSession";
-
-const NAV_LINKS = [
-  { href: "/watchlist", label: "Watchlist" },
-  { href: "/trending", label: "Trending" },
-  { href: "/market-summary", label: "Market summary" },
-  { href: "/blog", label: "Blog" },
-];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -108,29 +103,9 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-4 lg:gap-6">
           <nav aria-label="Main" className="hidden items-center gap-4 whitespace-nowrap text-sm sm:flex lg:gap-6">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={pathname === link.href ? "page" : undefined}
-                className={`hidden transition-colors xl:block ${
-                  pathname === link.href
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+            <DeskNav pathname={pathname} />
             {loggedIn ? (
-              <Link
-                href="/account"
-                aria-label="Account"
-                aria-current={pathname === "/account" ? "page" : undefined}
-                className="text-muted-foreground transition-colors hover:text-foreground [&_svg]:transition-transform [&_svg]:duration-150 [&_svg]:hover:scale-110"
-              >
-                <User className="size-5" />
-              </Link>
+              <DeskLink item={ACCOUNT_ITEM} pathname={pathname} />
             ) : (
               <>
                 <Link
